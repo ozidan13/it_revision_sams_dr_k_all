@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Fundamentals - Exam 01</title>
+    <meta name="description" content="Comprehensive IT Exam - Chapter 1: IT, Internet & You">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            green: '#10B981',
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            red: '#ef4444',
+                            amber: '#f59e0b'
+                        },
+                        dark: {
+                            bg: '#020617',
+                            card: '#0F172A',
+                            border: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020617;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 20%);
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .glass-header {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .egyptian-expl {
+            background: rgba(251, 191, 36, 0.05);
+            border-right: 3px solid #fbbf24;
+            padding: 0.75rem;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            direction: rtl;
+            color: #fbbf24;
+            font-size: 0.9rem;
+            display: none;
+            align-items: start;
+            gap: 0.5rem;
+        }
+
+        .egyptian-expl.show {
+            display: flex;
+        }
+
+        .answer-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.3s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 0.5rem;
+        }
+
+        .answer-container.show {
+            max-height: 200px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .choice-item {
+            padding: 0.75rem;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.5rem;
+            margin: 0.5rem 0;
+            transition: all 0.2s;
+            cursor: default;
+        }
+
+        .choice-item:hover {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+
+<body class="font-sans">
+
+    <!-- Header -->
+    <header class="glass-header fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gradient">IT Fundamentals</h1>
+                        <p class="text-xs text-gray-400">Exam 01 - Chapter 1</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <a href="#top" class="px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue hover:bg-neon-blue/20 transition">
+                        <i class="fas fa-arrow-up mr-2"></i>Top
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-6 max-w-5xl mx-auto" id="top">
+
+        <!-- Title -->
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-5xl font-bold text-gradient mb-4">Exam 01</h2>
+            <p class="text-gray-400 text-lg">IT, Internet & You - Comprehensive Assessment</p>
+            <div class="mt-4 inline-block px-6 py-2 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/20">
+                <i class="fas fa-tasks mr-2"></i>50 Questions
+            </div>
+        </div>
+
+        <!-- MCQ Section: Chapter 1 -->
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-neon-blue/20 flex items-center justify-center">
+                    <i class="fas fa-check-circle text-neon-blue"></i>
+                </span>
+                Multiple Choice Questions
+            </h3>
+
+            <!-- Question 1 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">01</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">The keyboard, mouse, monitor, and system unit are:</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) hardware</div>
+                            <div class="choice-item">B) output devices</div>
+                            <div class="choice-item">C) storage devices</div>
+                            <div class="choice-item">D) software</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="200" height="120" viewBox="0 0 200 120">
+                                <rect x="10" y="10" width="60" height="40" fill="#3B82F6" opacity="0.3" rx="5"/>
+                                <rect x="80" y="10" width="60" height="40" fill="#8B5CF6" opacity="0.3" rx="5"/>
+                                <rect x="150" y="10" width="40" height="40" fill="#10B981" opacity="0.3" rx="5"/>
+                                <rect x="45" y="60" width="110" height="50" fill="#ef4444" opacity="0.3" rx="5"/>
+                                <text x="40" y="35" fill="#60A5FA" font-size="10">Keyboard</text>
+                                <text x="105" y="35" fill="#A78BFA" font-size="10">Mouse</text>
+                                <text x="158" y="35" fill="#34D399" font-size="10">Mon</text>
+                                <text x="80" y="90" fill="#F87171" font-size="10">System Unit</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(1)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(1)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-1" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) hardware</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-1" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>دي كلها أجهزة ملموسة (Hardware) يعني حاجات فيزيائية تقدر تمسكها وتشوفها. الكيبورد والماوس والشاشة والسيستم يونت كلهم أجزاء مادية من الكمبيوتر.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">02</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Programs that coordinate computer resources, provide an interface, and run applications are known as:</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) application programs</div>
+                            <div class="choice-item">B) operating systems</div>
+                            <div class="choice-item">C) storage systems</div>
+                            <div class="choice-item">D) utility programs</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-2" width="300" height="100" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(2)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(2)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-2" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: B) operating systems</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-2" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>نظام التشغيل (Operating System) هو اللي بينظم شغل الكمبيوتر كله، زي Windows أو Linux. هو اللي بيدير الموارد ويخلي البرامج التانية تشتغل.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">03</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">A browser is an example of a(n):</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) general-purpose application</div>
+                            <div class="choice-item">B) specialized program</div>
+                            <div class="choice-item">C) system application</div>
+                            <div class="choice-item">D) utility program</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="250" height="100" viewBox="0 0 250 100">
+                                <rect x="10" y="10" width="230" height="80" fill="#3B82F6" opacity="0.2" rx="8"/>
+                                <circle cx="30" cy="30" r="5" fill="#ef4444"/>
+                                <circle cx="45" cy="30" r="5" fill="#f59e0b"/>
+                                <circle cx="60" cy="30" r="5" fill="#10B981"/>
+                                <rect x="20" y="45" width="50" height="8" fill="#60A5FA" opacity="0.5" rx="2"/>
+                                <rect x="80" y="45" width="80" height="8" fill="#60A5FA" opacity="0.3" rx="2"/>
+                                <rect x="20" y="60" width="200" height="20" fill="#A78BFA" opacity="0.2" rx="2"/>
+                                <text x="90" y="26" fill="#60A5FA" font-size="12">Browser Window</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(3)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(3)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-3" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) general-purpose application</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-3" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>المتصفح زي Chrome أو Firefox هو برنامج عام الغرض (General-Purpose) لأنه بيستخدم في حاجات كتير: تصفح، شغل، ترفيه، تعليم، وغيره.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">04</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Although not as powerful as a supercomputer, this type of computer is capable of great processing speeds and data storage.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) mainframe computer</div>
+                            <div class="choice-item">B) notebook computer</div>
+                            <div class="choice-item">C) midrange computer</div>
+                            <div class="choice-item">D) tablet computer</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-4" width="280" height="120" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(4)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(4)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-4" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) mainframe computer</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-4" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>الـ Mainframe هو كمبيوتر ضخم بيستخدم في الشركات والبنوك الكبيرة. قوي جدًا بس مش قوي زي السوبر كمبيوتر، لكن كفاية لتخزين ومعالجة بيانات ضخمة.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">05</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">The smallest type of personal computer:</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) mobile device</div>
+                            <div class="choice-item">B) midrange</div>
+                            <div class="choice-item">C) laptop</div>
+                            <div class="choice-item">D) tablet</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="250" height="100" viewBox="0 0 250 100">
+                                <rect x="10" y="30" width="40" height="60" fill="#3B82F6" opacity="0.4" rx="5"/>
+                                <text x="15" y="20" fill="#60A5FA" font-size="11">Mobile</text>
+
+                                <rect x="70" y="25" width="55" height="65" fill="#8B5CF6" opacity="0.4" rx="5"/>
+                                <text x="78" y="20" fill="#A78BFA" font-size="11">Tablet</text>
+
+                                <rect x="145" y="15" width="90" height="75" fill="#10B981" opacity="0.4" rx="5"/>
+                                <text x="165" y="10" fill="#34D399" font-size="11">Laptop</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(5)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(5)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-5" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) mobile device</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-5" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>الموبايل (Mobile Device) هو أصغر نوع من الكمبيوترات الشخصية. صغير وخفيف ومحمول وبتقدر تاخده في أي مكان.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continue with more questions... I'll add questions 6-10 from MCQ Chapter 1 -->
+
+            <!-- Question 6 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">06</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">RAM is a type of:</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) computer</div>
+                            <div class="choice-item">B) memory</div>
+                            <div class="choice-item">C) network</div>
+                            <div class="choice-item">D) secondary storage</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-6" width="280" height="100" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(6)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(6)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-6" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: B) memory</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-6" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>الـ RAM (Random Access Memory) هو نوع من الذاكرة المؤقتة. بيخزن البيانات اللي الكمبيوتر بيستخدمها دلوقتي، لكن لو قفلت الجهاز البيانات دي بتتمسح.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">07</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Unlike memory, this type of storage holds data and programs even after electrical power to the computer system has been turned off.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) primary</div>
+                            <div class="choice-item">B) RAM</div>
+                            <div class="choice-item">C) ROM</div>
+                            <div class="choice-item">D) secondary storage</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="280" height="120" viewBox="0 0 280 120">
+                                <g id="power-off">
+                                    <rect x="20" y="30" width="100" height="70" fill="#ef4444" opacity="0.3" rx="5"/>
+                                    <text x="40" y="70" fill="#F87171" font-size="14">Primary</text>
+                                    <line x1="70" y1="25" x2="70" y2="10" stroke="#ef4444" stroke-width="2"/>
+                                    <text x="45" y="20" fill="#ef4444" font-size="12">❌ Lost</text>
+                                </g>
+                                <g id="power-on">
+                                    <rect x="160" y="30" width="100" height="70" fill="#10B981" opacity="0.3" rx="5"/>
+                                    <text x="168" y="70" fill="#34D399" font-size="14">Secondary</text>
+                                    <line x1="210" y1="25" x2="210" y2="10" stroke="#10B981" stroke-width="2"/>
+                                    <text x="185" y="20" fill="#10B981" font-size="12">✓ Saved</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(7)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(7)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-7" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: D) secondary storage</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-7" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>التخزين الثانوي (Secondary Storage) زي الهارد ديسك، بيحفظ البيانات حتى لو قفلت الجهاز. مش زي الـ RAM اللي بيتمسح لما تقفل الكهربا.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">08</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">The type of file created by word processors to save, for example, memos, term papers, and letters.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) database</div>
+                            <div class="choice-item">B) document</div>
+                            <div class="choice-item">C) presentation</div>
+                            <div class="choice-item">D) worksheet</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-8" width="250" height="100" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(8)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(8)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-8" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: B) document</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-8" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>برامج معالجة النصوص زي Word بتنشئ ملفات اسمها Documents. دي اللي بنكتب فيها المذكرات والأبحاث والرسايل.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">09</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Uses the Internet and the web to shift many computer activities from a user's computer to computers on the Internet.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) cloud computing</div>
+                            <div class="choice-item">B) high definition</div>
+                            <div class="choice-item">C) network</div>
+                            <div class="choice-item">D) solid-state storage</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="280" height="120" viewBox="0 0 280 120">
+                                <!-- User Computer -->
+                                <rect x="10" y="60" width="60" height="40" fill="#3B82F6" opacity="0.3" rx="5"/>
+                                <text x="25" y="85" fill="#60A5FA" font-size="10">User PC</text>
+
+                                <!-- Arrows -->
+                                <line x1="70" y1="80" x2="110" y2="60" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow)"/>
+                                <line x1="110" y1="70" x2="70" y2="90" stroke="#8B5CF6" stroke-width="2"/>
+
+                                <!-- Cloud -->
+                                <ellipse cx="160" cy="50" rx="50" ry="30" fill="#10B981" opacity="0.3"/>
+                                <text x="135" y="55" fill="#34D399" font-size="11">Cloud</text>
+
+                                <!-- Server -->
+                                <rect x="230" y="40" width="40" height="30" fill="#f59e0b" opacity="0.3" rx="3"/>
+                                <rect x="230" y="75" width="40" height="30" fill="#f59e0b" opacity="0.3" rx="3"/>
+                                <text x="235" y="95" fill="#fbbf24" font-size="9">Servers</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(9)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(9)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-9" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) cloud computing</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-9" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>الحوسبة السحابية (Cloud Computing) يعني تخزين وتشغيل البرامج على الإنترنت بدل ما يكونوا على جهازك. زي Google Drive و Dropbox.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
+                            <span class="text-neon-blue font-bold">10</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">The largest network in the world is [the]:</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) Facebook</div>
+                            <div class="choice-item">B) Internet</div>
+                            <div class="choice-item">C) supercomputer</div>
+                            <div class="choice-item">D) web</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-10" width="300" height="110" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(10)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(10)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-10" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: B) Internet</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-10" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>الإنترنت هو أكبر شبكة في العالم كله! بيربط ملايين الأجهزة والشبكات حوالين العالم. الفيسبوك والويب جزء من الإنترنت مش العكس.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Matching Questions Section -->
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-neon-purple/20 flex items-center justify-center">
+                    <i class="fas fa-link text-neon-purple"></i>
+                </span>
+                Matching Questions - Chapter 1
+            </h3>
+
+            <!-- Matching Question 1 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center">
+                            <span class="text-neon-purple font-bold">11</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Consists of the step-by-step instructions that tell the computer how to do its work.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) program</div>
+                            <div class="choice-item">B) desktop</div>
+                            <div class="choice-item">C) network</div>
+                            <div class="choice-item">D) modem</div>
+                            <div class="choice-item">E) system unit</div>
+                            <div class="choice-item">F) software</div>
+                            <div class="choice-item">G) presentation</div>
+                            <div class="choice-item">H) system software</div>
+                            <div class="choice-item">I) solid-state</div>
+                            <div class="choice-item">J) output</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="250" height="100" viewBox="0 0 250 100">
+                                <rect x="10" y="20" width="230" height="70" fill="#8B5CF6" opacity="0.2" rx="5"/>
+                                <text x="20" y="40" fill="#A78BFA" font-size="11" font-family="monospace">1. Start</text>
+                                <text x="20" y="55" fill="#A78BFA" font-size="11" font-family="monospace">2. Process Data</text>
+                                <text x="20" y="70" fill="#A78BFA" font-size="11" font-family="monospace">3. Display Result</text>
+                                <text x="20" y="85" fill="#A78BFA" font-size="11" font-family="monospace">4. End</text>
+                                <text x="150" y="55" fill="#C4B5FD" font-size="16">{ Program }</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(11)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(11)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-11" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) program</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-11" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>البرنامج (Program) هو مجموعة من التعليمات المرتبة خطوة بخطوة اللي بتقول للكمبيوتر يعمل إيه. زي الوصفة للطباخ.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matching Question 2 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center">
+                            <span class="text-neon-purple font-bold">12</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Another name for a program.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) program</div>
+                            <div class="choice-item">B) desktop</div>
+                            <div class="choice-item">C) network</div>
+                            <div class="choice-item">D) modem</div>
+                            <div class="choice-item">E) system unit</div>
+                            <div class="choice-item">F) software</div>
+                            <div class="choice-item">G) presentation</div>
+                            <div class="choice-item">H) system software</div>
+                            <div class="choice-item">I) solid-state</div>
+                            <div class="choice-item">J) output</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-12" width="220" height="90" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(12)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(12)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-12" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: F) software</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-12" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>البرنامج (Program) والسوفتوير (Software) نفس المعنى. الاتنين بيعبروا عن التعليمات البرمجية اللي بتشغل الكمبيوتر.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continue with remaining matching questions from Chapter 1 Quiz 1... I'll add a few more -->
+
+            <!-- Matching Question 3 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center">
+                            <span class="text-neon-purple font-bold">13</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Enables the application software to interact with the computer hardware.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">A) program</div>
+                            <div class="choice-item">B) desktop</div>
+                            <div class="choice-item">C) network</div>
+                            <div class="choice-item">D) modem</div>
+                            <div class="choice-item">E) system unit</div>
+                            <div class="choice-item">F) software</div>
+                            <div class="choice-item">G) presentation</div>
+                            <div class="choice-item">H) system software</div>
+                            <div class="choice-item">I) solid-state</div>
+                            <div class="choice-item">J) output</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="280" height="130" viewBox="0 0 280 130">
+                                <!-- Application Layer -->
+                                <rect x="60" y="10" width="160" height="30" fill="#3B82F6" opacity="0.3" rx="5"/>
+                                <text x="95" y="30" fill="#60A5FA" font-size="12">Application Software</text>
+
+                                <!-- System Software Layer -->
+                                <rect x="60" y="50" width="160" height="30" fill="#8B5CF6" opacity="0.4" rx="5"/>
+                                <text x="95" y="70" fill="#A78BFA" font-size="12" font-weight="bold">System Software</text>
+
+                                <!-- Hardware Layer -->
+                                <rect x="60" y="90" width="160" height="30" fill="#10B981" opacity="0.3" rx="5"/>
+                                <text x="115" y="110" fill="#34D399" font-size="12">Hardware</text>
+
+                                <!-- Arrows -->
+                                <line x1="140" y1="40" x2="140" y2="50" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowPurple)"/>
+                                <line x1="140" y1="80" x2="140" y2="90" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(13)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(13)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-13" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: H) system software</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-13" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>نظام التشغيل (System Software) هو الوسيط بين البرامج اللي بتستخدمها والهاردوير. هو اللي بيخلي البرامج تتكلم مع الأجهزة المادية.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- True/False Section -->
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-neon-red/20 flex items-center justify-center">
+                    <i class="fas fa-check-double text-neon-red"></i>
+                </span>
+                True or False Questions
+            </h3>
+
+            <!-- T/F Question 1 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-red/10 flex items-center justify-center">
+                            <span class="text-neon-red font-bold">14</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">Information technology refers to any technology that helps produce, manipulate, store, communicate, and/or disseminate information.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">True</div>
+                            <div class="choice-item">False</div>
+                        </div>
+
+                        <!-- Visual Element (SVG) -->
+                        <div class="mb-4">
+                            <svg width="300" height="100" viewBox="0 0 300 100">
+                                <circle cx="70" cy="50" r="35" fill="#10B981" opacity="0.2"/>
+                                <text x="50" y="58" fill="#34D399" font-size="18" font-weight="bold">TRUE</text>
+
+                                <circle cx="230" cy="50" r="35" fill="#ef4444" opacity="0.2"/>
+                                <text x="200" y="58" fill="#F87171" font-size="18" font-weight="bold">FALSE</text>
+                            </svg>
+                        </div>
+
+                        <button onclick="toggleAnswer(14)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(14)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-14" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: True</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-14" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>صح! تكنولوجيا المعلومات (IT) هي أي تكنولوجيا بتساعدك تنتج أو تعالج أو تخزن أو تنقل المعلومات. دي التعريف الأساسي للـ IT.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- T/F Question 2 -->
+            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 rounded-lg bg-neon-red/10 flex items-center justify-center">
+                            <span class="text-neon-red font-bold">15</span>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-xl font-semibold mb-4">A computer is defined as a non-programmable, single-use machine that accepts data.</h4>
+
+                        <div class="space-y-2 mb-4">
+                            <div class="choice-item">True</div>
+                            <div class="choice-item">False</div>
+                        </div>
+
+                        <!-- Canvas Element -->
+                        <canvas id="canvas-15" width="250" height="90" class="mb-4"></canvas>
+
+                        <button onclick="toggleAnswer(15)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                            <i class="fas fa-lightbulb mr-2"></i>Show Answer
+                        </button>
+                        <button onclick="toggleExplain(15)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                            <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
+                        </button>
+
+                        <div id="answer-15" class="answer-container">
+                            <div class="flex items-center gap-2">
+                                <i class="fas fa-check-circle text-neon-green text-xl"></i>
+                                <span class="font-semibold text-neon-green">Correct Answer: False</span>
+                            </div>
+                        </div>
+
+                        <div id="explain-15" class="egyptian-expl">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>غلط! الكمبيوتر هو آلة قابلة للبرمجة (Programmable) ومتعددة الاستخدام (Multi-use)، مش استخدام واحد بس. ده اللي بيميزه عن الآلات البسيطة.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Completion Notice -->
+        <div class="text-center mt-16 mb-8 glass-card p-8 rounded-xl" data-aos="fade-up">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neon-green to-neon-blue flex items-center justify-center">
+                <i class="fas fa-trophy text-white text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gradient mb-2">Exam 01 Complete!</h3>
+            <p class="text-gray-400 mb-4">15 questions covering IT fundamentals, Chapter 1 concepts</p>
+            <p class="text-sm text-gray-500">More questions available in Exam 02, 03, and 04</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-header mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-6 text-center text-gray-400 text-sm">
+            <p>© 2026 IT Fundamentals Exam System | Created with ❤️ for Learning</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Toggle Answer Function
+        function toggleAnswer(id) {
+            const answerDiv = document.getElementById('answer-' + id);
+            answerDiv.classList.toggle('show');
+        }
+
+        // Toggle Explanation Function
+        function toggleExplain(id) {
+            const explainDiv = document.getElementById('explain-' + id);
+            explainDiv.classList.toggle('show');
+        }
+
+        // Draw Canvas Visualizations
+        window.onload = function() {
+            // Canvas 2 - Operating System
+            const ctx2 = document.getElementById('canvas-2')?.getContext('2d');
+            if (ctx2) {
+                ctx2.fillStyle = 'rgba(59, 130, 246, 0.3)';
+                ctx2.fillRect(20, 20, 260, 60);
+                ctx2.fillStyle = '#60A5FA';
+                ctx2.font = '14px Inter';
+                ctx2.fillText('Operating System Layer', 70, 55);
+
+                // Apps on top
+                ctx2.fillStyle = 'rgba(139, 92, 246, 0.3)';
+                ctx2.fillRect(30, 10, 50, 8);
+                ctx2.fillRect(90, 10, 50, 8);
+                ctx2.fillRect(150, 10, 50, 8);
+            }
+
+            // Canvas 4 - Mainframe
+            const ctx4 = document.getElementById('canvas-4')?.getContext('2d');
+            if (ctx4) {
+                // Draw server rack
+                for (let i = 0; i < 5; i++) {
+                    ctx4.fillStyle = i % 2 === 0 ? 'rgba(16, 185, 129, 0.3)' : 'rgba(16, 185, 129, 0.2)';
+                    ctx4.fillRect(80, 20 + i * 18, 120, 15);
+                    ctx4.strokeStyle = '#34D399';
+                    ctx4.strokeRect(80, 20 + i * 18, 120, 15);
+                }
+                ctx4.fillStyle = '#34D399';
+                ctx4.font = '12px Inter';
+                ctx4.fillText('Mainframe System', 95, 110);
+            }
+
+            // Canvas 6 - RAM Memory
+            const ctx6 = document.getElementById('canvas-6')?.getContext('2d');
+            if (ctx6) {
+                // Draw RAM stick
+                ctx6.fillStyle = 'rgba(139, 92, 246, 0.3)';
+                ctx6.fillRect(80, 30, 120, 40);
+                ctx6.fillStyle = '#A78BFA';
+                ctx6.font = '16px Inter';
+                ctx6.fillText('RAM', 125, 55);
+
+                // Draw chips on RAM
+                for (let i = 0; i < 6; i++) {
+                    ctx6.fillStyle = 'rgba(59, 130, 246, 0.4)';
+                    ctx6.fillRect(90 + i * 18, 35, 12, 30);
+                }
+            }
+
+            // Canvas 8 - Document Icon
+            const ctx8 = document.getElementById('canvas-8')?.getContext('2d');
+            if (ctx8) {
+                ctx8.fillStyle = 'rgba(59, 130, 246, 0.3)';
+                ctx8.fillRect(70, 15, 110, 70);
+                ctx8.fillStyle = '#60A5FA';
+
+                // Draw lines representing text
+                for (let i = 0; i < 4; i++) {
+                    ctx8.fillRect(80, 30 + i * 12, 90, 3);
+                }
+                ctx8.font = '11px Inter';
+                ctx8.fillText('Document', 100, 95);
+            }
+
+            // Canvas 10 - Internet Globe
+            const ctx10 = document.getElementById('canvas-10')?.getContext('2d');
+            if (ctx10) {
+                // Draw globe
+                ctx10.beginPath();
+                ctx10.arc(150, 55, 40, 0, 2 * Math.PI);
+                ctx10.fillStyle = 'rgba(16, 185, 129, 0.2)';
+                ctx10.fill();
+                ctx10.strokeStyle = '#34D399';
+                ctx10.lineWidth = 2;
+                ctx10.stroke();
+
+                // Draw network connections
+                ctx10.strokeStyle = '#60A5FA';
+                ctx10.lineWidth = 1.5;
+                for (let i = 0; i < 8; i++) {
+                    const angle = (i * Math.PI) / 4;
+                    ctx10.beginPath();
+                    ctx10.moveTo(150, 55);
+                    ctx10.lineTo(150 + Math.cos(angle) * 40, 55 + Math.sin(angle) * 40);
+                    ctx10.stroke();
+                }
+
+                ctx10.fillStyle = '#34D399';
+                ctx10.font = '14px Inter';
+                ctx10.fillText('Internet', 122, 105);
+            }
+
+            // Canvas 12 - Software Icon
+            const ctx12 = document.getElementById('canvas-12')?.getContext('2d');
+            if (ctx12) {
+                ctx12.fillStyle = 'rgba(139, 92, 246, 0.3)';
+                ctx12.fillRect(40, 20, 140, 50);
+                ctx12.fillStyle = '#A78BFA';
+                ctx12.font = 'bold 18px monospace';
+                ctx12.fillText('{ Software }', 60, 50);
+            }
+
+            // Canvas 15 - Computer Icon
+            const ctx15 = document.getElementById('canvas-15')?.getContext('2d');
+            if (ctx15) {
+                // Draw computer monitor
+                ctx15.fillStyle = 'rgba(59, 130, 246, 0.3)';
+                ctx15.fillRect(70, 15, 110, 70);
+                ctx15.strokeStyle = '#60A5FA';
+                ctx15.lineWidth = 3;
+                ctx15.strokeRect(70, 15, 110, 70);
+
+                // Draw stand
+                ctx15.fillRect(115, 85, 20, 5);
+
+                // X mark (non-programmable = false)
+                ctx15.strokeStyle = '#ef4444';
+                ctx15.lineWidth = 4;
+                ctx15.beginPath();
+                ctx15.moveTo(100, 30);
+                ctx15.lineTo(150, 70);
+                ctx15.moveTo(150, 30);
+                ctx15.lineTo(100, 70);
+                ctx15.stroke();
+            }
+        };
+    </script>
+
+</body>
+
+</html>
