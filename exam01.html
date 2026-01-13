@@ -66,95 +66,244 @@
             background-color: #020617;
             color: #E2E8F0;
             overflow-x: hidden;
-            background-image:
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
-                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 20%);
+        }
+
+        /* Floating gradient orbs */
+        .floating-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            animation: float1 20s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 20%;
+            left: -80px;
+            background: linear-gradient(135deg, #10B981, #3B82F6);
+            animation: float2 25s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            right: 10%;
+            background: linear-gradient(135deg, #F59E0B, #EF4444);
+            animation: float1 18s ease-in-out infinite reverse;
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-30px, 30px) scale(1.1);
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(40px, -20px) scale(1.05);
+            }
         }
 
         .glass-card {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .glass-card:hover {
-            border-color: rgba(59, 130, 246, 0.4);
-            box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.3),
+                inset 0 0 20px rgba(59, 130, 246, 0.05);
             transform: translateY(-4px);
         }
 
         .glass-header {
-            background: rgba(2, 6, 23, 0.85);
-            backdrop-filter: blur(16px);
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
         }
 
         .text-gradient {
-            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 100%);
+            background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #F472B6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient-shift 5s ease-in-out infinite;
+        }
+
+        @keyframes gradient-shift {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 72px;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #10B981);
+            z-index: 100;
+            transition: width 0.3s ease;
         }
 
         .egyptian-expl {
-            background: rgba(251, 191, 36, 0.05);
-            border-right: 3px solid #fbbf24;
-            padding: 0.75rem;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
+            border-right: 4px solid #fbbf24;
+            padding: 1rem;
             margin-top: 1rem;
-            border-radius: 0.5rem;
+            border-radius: 0.75rem;
             font-family: 'Cairo', sans-serif;
             direction: rtl;
-            color: #fbbf24;
-            font-size: 0.9rem;
+            color: #fcd34d;
+            font-size: 0.95rem;
             display: none;
             align-items: start;
-            gap: 0.5rem;
+            gap: 0.75rem;
+            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.1);
         }
 
         .egyptian-expl.show {
             display: flex;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .answer-container {
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.4s ease-out, padding 0.3s ease;
-            background: rgba(16, 185, 129, 0.05);
-            border-radius: 0.5rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.02));
+            border-radius: 0.75rem;
         }
 
         .answer-container.show {
             max-height: 200px;
             padding: 1rem;
             margin-top: 1rem;
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+            animation: slideIn 0.3s ease-out;
         }
 
         .choice-item {
-            padding: 0.75rem;
-            background: rgba(30, 41, 59, 0.4);
+            padding: 0.875rem 1rem;
+            background: rgba(30, 41, 59, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 0.5rem;
+            border-radius: 0.75rem;
             margin: 0.5rem 0;
-            transition: all 0.2s;
+            transition: all 0.3s;
             cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), transparent);
+            transition: width 0.3s;
+        }
+
+        .choice-item:hover::before {
+            width: 100%;
         }
 
         .choice-item:hover {
-            background: rgba(30, 41, 59, 0.6);
-            border-color: rgba(59, 130, 246, 0.3);
+            background: rgba(30, 41, 59, 0.7);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(5px);
+        }
+
+        /* Enhanced question badge */
+        .q-badge {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        /* SVG container styling */
+        .svg-container {
+            padding: 1rem;
+            background: rgba(11, 17, 33, 0.6);
+            border-radius: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Button glow effect */
+        .btn-glow:hover {
+            box-shadow: 0 0 20px currentColor;
         }
     </style>
 </head>
 
 <body class="font-sans">
+    <!-- Floating Orbs -->
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
 
     <!-- Header -->
     <header class="glass-header fixed top-0 w-full z-50">
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
                         <i class="fas fa-graduation-cap text-white"></i>
                     </div>
                     <div>
@@ -163,7 +312,8 @@
                     </div>
                 </div>
                 <div class="flex gap-2">
-                    <a href="#top" class="px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue hover:bg-neon-blue/20 transition">
+                    <a href="#top"
+                        class="px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue hover:bg-neon-blue/20 transition">
                         <i class="fas fa-arrow-up mr-2"></i>Top
                     </a>
                 </div>
@@ -178,9 +328,7 @@
         <div class="text-center mb-12" data-aos="fade-up">
             <h2 class="text-5xl font-bold text-gradient mb-4">Exam 01</h2>
             <p class="text-gray-400 text-lg">IT, Internet & You - Comprehensive Assessment</p>
-            <div class="mt-4 inline-block px-6 py-2 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/20">
-                <i class="fas fa-tasks mr-2"></i>50 Questions
-            </div>
+
         </div>
 
         <!-- MCQ Section: Chapter 1 -->
@@ -193,11 +341,11 @@
             </h3>
 
             <!-- Question 1 -->
-            <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+            <div class="glass-card p-6 rounded-2xl mb-6" data-aos="fade-up">
                 <div class="flex items-start gap-4">
                     <div class="flex-shrink-0">
-                        <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center">
-                            <span class="text-neon-blue font-bold">01</span>
+                        <div class="w-14 h-14 rounded-xl q-badge flex items-center justify-center">
+                            <span class="text-neon-blue font-bold text-lg">01</span>
                         </div>
                     </div>
                     <div class="flex-1">
@@ -210,24 +358,84 @@
                             <div class="choice-item">D) software</div>
                         </div>
 
-                        <!-- Visual Element (SVG) -->
-                        <div class="mb-4">
-                            <svg width="200" height="120" viewBox="0 0 200 120">
-                                <rect x="10" y="10" width="60" height="40" fill="#3B82F6" opacity="0.3" rx="5"/>
-                                <rect x="80" y="10" width="60" height="40" fill="#8B5CF6" opacity="0.3" rx="5"/>
-                                <rect x="150" y="10" width="40" height="40" fill="#10B981" opacity="0.3" rx="5"/>
-                                <rect x="45" y="60" width="110" height="50" fill="#ef4444" opacity="0.3" rx="5"/>
-                                <text x="40" y="35" fill="#60A5FA" font-size="10">Keyboard</text>
-                                <text x="105" y="35" fill="#A78BFA" font-size="10">Mouse</text>
-                                <text x="158" y="35" fill="#34D399" font-size="10">Mon</text>
-                                <text x="80" y="90" fill="#F87171" font-size="10">System Unit</text>
+                        <!-- Enhanced SVG with gradients -->
+                        <div class="svg-container mb-4">
+                            <svg width="360" height="160" viewBox="0 0 360 160">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.7" />
+                                        <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:0.3" />
+                                    </linearGradient>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:0.7" />
+                                        <stop offset="100%" style="stop-color:#A78BFA;stop-opacity:0.3" />
+                                    </linearGradient>
+                                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.7" />
+                                        <stop offset="100%" style="stop-color:#34D399;stop-opacity:0.3" />
+                                    </linearGradient>
+                                    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#EF4444;stop-opacity:0.7" />
+                                        <stop offset="100%" style="stop-color:#F87171;stop-opacity:0.3" />
+                                    </linearGradient>
+                                    <filter id="glow">
+                                        <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                <!-- Keyboard -->
+                                <rect x="15" y="25" width="90" height="45" fill="url(#grad1)" rx="8" stroke="#3B82F6"
+                                    stroke-width="1.5" filter="url(#glow)" />
+                                <text x="35" y="15" fill="#60A5FA" font-size="11" font-weight="bold">⌨️ Keyboard</text>
+                                <text x="30" y="52" fill="#93C5FD" font-size="9" font-family="monospace">Input
+                                    Device</text>
+                                <!-- Mouse -->
+                                <rect x="115" y="25" width="75" height="45" fill="url(#grad2)" rx="8" stroke="#8B5CF6"
+                                    stroke-width="1.5" filter="url(#glow)" />
+                                <text x="125" y="15" fill="#A78BFA" font-size="11" font-weight="bold">🖱️ Mouse</text>
+                                <text x="120" y="52" fill="#C4B5FD" font-size="9" font-family="monospace">Input
+                                    Device</text>
+                                <!-- Monitor -->
+                                <rect x="200" y="25" width="80" height="50" fill="url(#grad3)" rx="8" stroke="#10B981"
+                                    stroke-width="1.5" filter="url(#glow)" />
+                                <text x="208" y="15" fill="#34D399" font-size="11" font-weight="bold">🖥️ Monitor</text>
+                                <text x="205" y="55" fill="#6EE7B7" font-size="9" font-family="monospace">Output
+                                    Device</text>
+                                <rect x="230" y="75" width="20" height="10" fill="#10B981" opacity="0.5" rx="2" />
+                                <!-- System Unit -->
+                                <rect x="295" y="15" width="55" height="80" fill="url(#grad4)" rx="8" stroke="#EF4444"
+                                    stroke-width="1.5" filter="url(#glow)" />
+                                <text x="290" y="120" fill="#F87171" font-size="10" font-weight="bold">System
+                                    Unit</text>
+                                <text x="300" y="133" fill="#FCA5A5" font-size="8">(CPU Box)</text>
+                                <rect x="303" y="25" width="40" height="6" fill="#F87171" rx="2" opacity="0.6" />
+                                <rect x="303" y="36" width="40" height="6" fill="#F87171" rx="2" opacity="0.5" />
+                                <rect x="303" y="47" width="40" height="6" fill="#F87171" rx="2" opacity="0.4" />
+                                <!-- Connection lines -->
+                                <path d="M60 75 L180 115" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"
+                                    opacity="0.6" />
+                                <path d="M152 75 L180 115" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"
+                                    opacity="0.6" />
+                                <path d="M240 80 L180 115" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"
+                                    opacity="0.6" />
+                                <path d="M322 100 L180 115" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"
+                                    opacity="0.6" />
+                                <!-- Hardware label -->
+                                <rect x="130" y="105" width="100" height="30" fill="#0F172A" rx="15" stroke="#3B82F6"
+                                    stroke-width="2" />
+                                <text x="147" y="125" fill="#60A5FA" font-size="12" font-weight="bold">HARDWARE</text>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(1)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(1)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(1)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(1)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -240,7 +448,8 @@
 
                         <div id="explain-1" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>دي كلها أجهزة ملموسة (Hardware) يعني حاجات فيزيائية تقدر تمسكها وتشوفها. الكيبورد والماوس والشاشة والسيستم يونت كلهم أجزاء مادية من الكمبيوتر.</span>
+                            <span>دي كلها أجهزة ملموسة (Hardware) يعني حاجات فيزيائية تقدر تمسكها وتشوفها. الكيبورد
+                                والماوس والشاشة والسيستم يونت كلهم أجزاء مادية من الكمبيوتر.</span>
                         </div>
                     </div>
                 </div>
@@ -255,7 +464,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Programs that coordinate computer resources, provide an interface, and run applications are known as:</h4>
+                        <h4 class="text-xl font-semibold mb-4">Programs that coordinate computer resources, provide an
+                            interface, and run applications are known as:</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) application programs</div>
@@ -267,10 +477,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-2" width="300" height="100" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(2)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(2)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(2)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(2)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -283,7 +495,8 @@
 
                         <div id="explain-2" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>نظام التشغيل (Operating System) هو اللي بينظم شغل الكمبيوتر كله، زي Windows أو Linux. هو اللي بيدير الموارد ويخلي البرامج التانية تشتغل.</span>
+                            <span>نظام التشغيل (Operating System) هو اللي بينظم شغل الكمبيوتر كله، زي Windows أو Linux.
+                                هو اللي بيدير الموارد ويخلي البرامج التانية تشتغل.</span>
                         </div>
                     </div>
                 </div>
@@ -310,34 +523,38 @@
                         <!-- Visual Element (SVG) -->
                         <div class="mb-4">
                             <svg width="250" height="100" viewBox="0 0 250 100">
-                                <rect x="10" y="10" width="230" height="80" fill="#3B82F6" opacity="0.2" rx="8"/>
-                                <circle cx="30" cy="30" r="5" fill="#ef4444"/>
-                                <circle cx="45" cy="30" r="5" fill="#f59e0b"/>
-                                <circle cx="60" cy="30" r="5" fill="#10B981"/>
-                                <rect x="20" y="45" width="50" height="8" fill="#60A5FA" opacity="0.5" rx="2"/>
-                                <rect x="80" y="45" width="80" height="8" fill="#60A5FA" opacity="0.3" rx="2"/>
-                                <rect x="20" y="60" width="200" height="20" fill="#A78BFA" opacity="0.2" rx="2"/>
+                                <rect x="10" y="10" width="230" height="80" fill="#3B82F6" opacity="0.2" rx="8" />
+                                <circle cx="30" cy="30" r="5" fill="#ef4444" />
+                                <circle cx="45" cy="30" r="5" fill="#f59e0b" />
+                                <circle cx="60" cy="30" r="5" fill="#10B981" />
+                                <rect x="20" y="45" width="50" height="8" fill="#60A5FA" opacity="0.5" rx="2" />
+                                <rect x="80" y="45" width="80" height="8" fill="#60A5FA" opacity="0.3" rx="2" />
+                                <rect x="20" y="60" width="200" height="20" fill="#A78BFA" opacity="0.2" rx="2" />
                                 <text x="90" y="26" fill="#60A5FA" font-size="12">Browser Window</text>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(3)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(3)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(3)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(3)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
                         <div id="answer-3" class="answer-container">
                             <div class="flex items-center gap-2">
                                 <i class="fas fa-check-circle text-neon-green text-xl"></i>
-                                <span class="font-semibold text-neon-green">Correct Answer: A) general-purpose application</span>
+                                <span class="font-semibold text-neon-green">Correct Answer: A) general-purpose
+                                    application</span>
                             </div>
                         </div>
 
                         <div id="explain-3" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>المتصفح زي Chrome أو Firefox هو برنامج عام الغرض (General-Purpose) لأنه بيستخدم في حاجات كتير: تصفح، شغل، ترفيه، تعليم، وغيره.</span>
+                            <span>المتصفح زي Chrome أو Firefox هو برنامج عام الغرض (General-Purpose) لأنه بيستخدم في
+                                حاجات كتير: تصفح، شغل، ترفيه، تعليم، وغيره.</span>
                         </div>
                     </div>
                 </div>
@@ -352,7 +569,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Although not as powerful as a supercomputer, this type of computer is capable of great processing speeds and data storage.</h4>
+                        <h4 class="text-xl font-semibold mb-4">Although not as powerful as a supercomputer, this type of
+                            computer is capable of great processing speeds and data storage.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) mainframe computer</div>
@@ -364,10 +582,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-4" width="280" height="120" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(4)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(4)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(4)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(4)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -380,7 +600,8 @@
 
                         <div id="explain-4" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>الـ Mainframe هو كمبيوتر ضخم بيستخدم في الشركات والبنوك الكبيرة. قوي جدًا بس مش قوي زي السوبر كمبيوتر، لكن كفاية لتخزين ومعالجة بيانات ضخمة.</span>
+                            <span>الـ Mainframe هو كمبيوتر ضخم بيستخدم في الشركات والبنوك الكبيرة. قوي جدًا بس مش قوي زي
+                                السوبر كمبيوتر، لكن كفاية لتخزين ومعالجة بيانات ضخمة.</span>
                         </div>
                     </div>
                 </div>
@@ -407,21 +628,23 @@
                         <!-- Visual Element (SVG) -->
                         <div class="mb-4">
                             <svg width="250" height="100" viewBox="0 0 250 100">
-                                <rect x="10" y="30" width="40" height="60" fill="#3B82F6" opacity="0.4" rx="5"/>
+                                <rect x="10" y="30" width="40" height="60" fill="#3B82F6" opacity="0.4" rx="5" />
                                 <text x="15" y="20" fill="#60A5FA" font-size="11">Mobile</text>
 
-                                <rect x="70" y="25" width="55" height="65" fill="#8B5CF6" opacity="0.4" rx="5"/>
+                                <rect x="70" y="25" width="55" height="65" fill="#8B5CF6" opacity="0.4" rx="5" />
                                 <text x="78" y="20" fill="#A78BFA" font-size="11">Tablet</text>
 
-                                <rect x="145" y="15" width="90" height="75" fill="#10B981" opacity="0.4" rx="5"/>
+                                <rect x="145" y="15" width="90" height="75" fill="#10B981" opacity="0.4" rx="5" />
                                 <text x="165" y="10" fill="#34D399" font-size="11">Laptop</text>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(5)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(5)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(5)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(5)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -434,7 +657,8 @@
 
                         <div id="explain-5" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>الموبايل (Mobile Device) هو أصغر نوع من الكمبيوترات الشخصية. صغير وخفيف ومحمول وبتقدر تاخده في أي مكان.</span>
+                            <span>الموبايل (Mobile Device) هو أصغر نوع من الكمبيوترات الشخصية. صغير وخفيف ومحمول وبتقدر
+                                تاخده في أي مكان.</span>
                         </div>
                     </div>
                 </div>
@@ -463,10 +687,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-6" width="280" height="100" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(6)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(6)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(6)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(6)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -479,7 +705,8 @@
 
                         <div id="explain-6" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>الـ RAM (Random Access Memory) هو نوع من الذاكرة المؤقتة. بيخزن البيانات اللي الكمبيوتر بيستخدمها دلوقتي، لكن لو قفلت الجهاز البيانات دي بتتمسح.</span>
+                            <span>الـ RAM (Random Access Memory) هو نوع من الذاكرة المؤقتة. بيخزن البيانات اللي
+                                الكمبيوتر بيستخدمها دلوقتي، لكن لو قفلت الجهاز البيانات دي بتتمسح.</span>
                         </div>
                     </div>
                 </div>
@@ -494,7 +721,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Unlike memory, this type of storage holds data and programs even after electrical power to the computer system has been turned off.</h4>
+                        <h4 class="text-xl font-semibold mb-4">Unlike memory, this type of storage holds data and
+                            programs even after electrical power to the computer system has been turned off.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) primary</div>
@@ -507,24 +735,26 @@
                         <div class="mb-4">
                             <svg width="280" height="120" viewBox="0 0 280 120">
                                 <g id="power-off">
-                                    <rect x="20" y="30" width="100" height="70" fill="#ef4444" opacity="0.3" rx="5"/>
+                                    <rect x="20" y="30" width="100" height="70" fill="#ef4444" opacity="0.3" rx="5" />
                                     <text x="40" y="70" fill="#F87171" font-size="14">Primary</text>
-                                    <line x1="70" y1="25" x2="70" y2="10" stroke="#ef4444" stroke-width="2"/>
+                                    <line x1="70" y1="25" x2="70" y2="10" stroke="#ef4444" stroke-width="2" />
                                     <text x="45" y="20" fill="#ef4444" font-size="12">❌ Lost</text>
                                 </g>
                                 <g id="power-on">
-                                    <rect x="160" y="30" width="100" height="70" fill="#10B981" opacity="0.3" rx="5"/>
+                                    <rect x="160" y="30" width="100" height="70" fill="#10B981" opacity="0.3" rx="5" />
                                     <text x="168" y="70" fill="#34D399" font-size="14">Secondary</text>
-                                    <line x1="210" y1="25" x2="210" y2="10" stroke="#10B981" stroke-width="2"/>
+                                    <line x1="210" y1="25" x2="210" y2="10" stroke="#10B981" stroke-width="2" />
                                     <text x="185" y="20" fill="#10B981" font-size="12">✓ Saved</text>
                                 </g>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(7)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(7)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(7)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(7)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -537,7 +767,8 @@
 
                         <div id="explain-7" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>التخزين الثانوي (Secondary Storage) زي الهارد ديسك، بيحفظ البيانات حتى لو قفلت الجهاز. مش زي الـ RAM اللي بيتمسح لما تقفل الكهربا.</span>
+                            <span>التخزين الثانوي (Secondary Storage) زي الهارد ديسك، بيحفظ البيانات حتى لو قفلت الجهاز.
+                                مش زي الـ RAM اللي بيتمسح لما تقفل الكهربا.</span>
                         </div>
                     </div>
                 </div>
@@ -552,7 +783,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">The type of file created by word processors to save, for example, memos, term papers, and letters.</h4>
+                        <h4 class="text-xl font-semibold mb-4">The type of file created by word processors to save, for
+                            example, memos, term papers, and letters.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) database</div>
@@ -564,10 +796,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-8" width="250" height="100" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(8)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(8)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(8)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(8)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -580,7 +814,8 @@
 
                         <div id="explain-8" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>برامج معالجة النصوص زي Word بتنشئ ملفات اسمها Documents. دي اللي بنكتب فيها المذكرات والأبحاث والرسايل.</span>
+                            <span>برامج معالجة النصوص زي Word بتنشئ ملفات اسمها Documents. دي اللي بنكتب فيها المذكرات
+                                والأبحاث والرسايل.</span>
                         </div>
                     </div>
                 </div>
@@ -595,7 +830,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Uses the Internet and the web to shift many computer activities from a user's computer to computers on the Internet.</h4>
+                        <h4 class="text-xl font-semibold mb-4">Uses the Internet and the web to shift many computer
+                            activities from a user's computer to computers on the Internet.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) cloud computing</div>
@@ -608,28 +844,31 @@
                         <div class="mb-4">
                             <svg width="280" height="120" viewBox="0 0 280 120">
                                 <!-- User Computer -->
-                                <rect x="10" y="60" width="60" height="40" fill="#3B82F6" opacity="0.3" rx="5"/>
+                                <rect x="10" y="60" width="60" height="40" fill="#3B82F6" opacity="0.3" rx="5" />
                                 <text x="25" y="85" fill="#60A5FA" font-size="10">User PC</text>
 
                                 <!-- Arrows -->
-                                <line x1="70" y1="80" x2="110" y2="60" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow)"/>
-                                <line x1="110" y1="70" x2="70" y2="90" stroke="#8B5CF6" stroke-width="2"/>
+                                <line x1="70" y1="80" x2="110" y2="60" stroke="#8B5CF6" stroke-width="2"
+                                    marker-end="url(#arrow)" />
+                                <line x1="110" y1="70" x2="70" y2="90" stroke="#8B5CF6" stroke-width="2" />
 
                                 <!-- Cloud -->
-                                <ellipse cx="160" cy="50" rx="50" ry="30" fill="#10B981" opacity="0.3"/>
+                                <ellipse cx="160" cy="50" rx="50" ry="30" fill="#10B981" opacity="0.3" />
                                 <text x="135" y="55" fill="#34D399" font-size="11">Cloud</text>
 
                                 <!-- Server -->
-                                <rect x="230" y="40" width="40" height="30" fill="#f59e0b" opacity="0.3" rx="3"/>
-                                <rect x="230" y="75" width="40" height="30" fill="#f59e0b" opacity="0.3" rx="3"/>
+                                <rect x="230" y="40" width="40" height="30" fill="#f59e0b" opacity="0.3" rx="3" />
+                                <rect x="230" y="75" width="40" height="30" fill="#f59e0b" opacity="0.3" rx="3" />
                                 <text x="235" y="95" fill="#fbbf24" font-size="9">Servers</text>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(9)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(9)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(9)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(9)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -642,7 +881,8 @@
 
                         <div id="explain-9" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>الحوسبة السحابية (Cloud Computing) يعني تخزين وتشغيل البرامج على الإنترنت بدل ما يكونوا على جهازك. زي Google Drive و Dropbox.</span>
+                            <span>الحوسبة السحابية (Cloud Computing) يعني تخزين وتشغيل البرامج على الإنترنت بدل ما
+                                يكونوا على جهازك. زي Google Drive و Dropbox.</span>
                         </div>
                     </div>
                 </div>
@@ -669,10 +909,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-10" width="300" height="110" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(10)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(10)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(10)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(10)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -685,7 +927,8 @@
 
                         <div id="explain-10" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>الإنترنت هو أكبر شبكة في العالم كله! بيربط ملايين الأجهزة والشبكات حوالين العالم. الفيسبوك والويب جزء من الإنترنت مش العكس.</span>
+                            <span>الإنترنت هو أكبر شبكة في العالم كله! بيربط ملايين الأجهزة والشبكات حوالين العالم.
+                                الفيسبوك والويب جزء من الإنترنت مش العكس.</span>
                         </div>
                     </div>
                 </div>
@@ -711,7 +954,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Consists of the step-by-step instructions that tell the computer how to do its work.</h4>
+                        <h4 class="text-xl font-semibold mb-4">Consists of the step-by-step instructions that tell the
+                            computer how to do its work.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) program</div>
@@ -729,19 +973,24 @@
                         <!-- Visual Element (SVG) -->
                         <div class="mb-4">
                             <svg width="250" height="100" viewBox="0 0 250 100">
-                                <rect x="10" y="20" width="230" height="70" fill="#8B5CF6" opacity="0.2" rx="5"/>
-                                <text x="20" y="40" fill="#A78BFA" font-size="11" font-family="monospace">1. Start</text>
-                                <text x="20" y="55" fill="#A78BFA" font-size="11" font-family="monospace">2. Process Data</text>
-                                <text x="20" y="70" fill="#A78BFA" font-size="11" font-family="monospace">3. Display Result</text>
+                                <rect x="10" y="20" width="230" height="70" fill="#8B5CF6" opacity="0.2" rx="5" />
+                                <text x="20" y="40" fill="#A78BFA" font-size="11" font-family="monospace">1.
+                                    Start</text>
+                                <text x="20" y="55" fill="#A78BFA" font-size="11" font-family="monospace">2. Process
+                                    Data</text>
+                                <text x="20" y="70" fill="#A78BFA" font-size="11" font-family="monospace">3. Display
+                                    Result</text>
                                 <text x="20" y="85" fill="#A78BFA" font-size="11" font-family="monospace">4. End</text>
                                 <text x="150" y="55" fill="#C4B5FD" font-size="16">{ Program }</text>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(11)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(11)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(11)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(11)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -754,7 +1003,8 @@
 
                         <div id="explain-11" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>البرنامج (Program) هو مجموعة من التعليمات المرتبة خطوة بخطوة اللي بتقول للكمبيوتر يعمل إيه. زي الوصفة للطباخ.</span>
+                            <span>البرنامج (Program) هو مجموعة من التعليمات المرتبة خطوة بخطوة اللي بتقول للكمبيوتر يعمل
+                                إيه. زي الوصفة للطباخ.</span>
                         </div>
                     </div>
                 </div>
@@ -787,10 +1037,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-12" width="220" height="90" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(12)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(12)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(12)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(12)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -803,7 +1055,8 @@
 
                         <div id="explain-12" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>البرنامج (Program) والسوفتوير (Software) نفس المعنى. الاتنين بيعبروا عن التعليمات البرمجية اللي بتشغل الكمبيوتر.</span>
+                            <span>البرنامج (Program) والسوفتوير (Software) نفس المعنى. الاتنين بيعبروا عن التعليمات
+                                البرمجية اللي بتشغل الكمبيوتر.</span>
                         </div>
                     </div>
                 </div>
@@ -820,7 +1073,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Enables the application software to interact with the computer hardware.</h4>
+                        <h4 class="text-xl font-semibold mb-4">Enables the application software to interact with the
+                            computer hardware.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">A) program</div>
@@ -839,27 +1093,32 @@
                         <div class="mb-4">
                             <svg width="280" height="130" viewBox="0 0 280 130">
                                 <!-- Application Layer -->
-                                <rect x="60" y="10" width="160" height="30" fill="#3B82F6" opacity="0.3" rx="5"/>
+                                <rect x="60" y="10" width="160" height="30" fill="#3B82F6" opacity="0.3" rx="5" />
                                 <text x="95" y="30" fill="#60A5FA" font-size="12">Application Software</text>
 
                                 <!-- System Software Layer -->
-                                <rect x="60" y="50" width="160" height="30" fill="#8B5CF6" opacity="0.4" rx="5"/>
-                                <text x="95" y="70" fill="#A78BFA" font-size="12" font-weight="bold">System Software</text>
+                                <rect x="60" y="50" width="160" height="30" fill="#8B5CF6" opacity="0.4" rx="5" />
+                                <text x="95" y="70" fill="#A78BFA" font-size="12" font-weight="bold">System
+                                    Software</text>
 
                                 <!-- Hardware Layer -->
-                                <rect x="60" y="90" width="160" height="30" fill="#10B981" opacity="0.3" rx="5"/>
+                                <rect x="60" y="90" width="160" height="30" fill="#10B981" opacity="0.3" rx="5" />
                                 <text x="115" y="110" fill="#34D399" font-size="12">Hardware</text>
 
                                 <!-- Arrows -->
-                                <line x1="140" y1="40" x2="140" y2="50" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrowPurple)"/>
-                                <line x1="140" y1="80" x2="140" y2="90" stroke="#10B981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+                                <line x1="140" y1="40" x2="140" y2="50" stroke="#8B5CF6" stroke-width="2"
+                                    marker-end="url(#arrowPurple)" />
+                                <line x1="140" y1="80" x2="140" y2="90" stroke="#10B981" stroke-width="2"
+                                    marker-end="url(#arrowGreen)" />
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(13)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(13)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(13)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(13)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -872,7 +1131,8 @@
 
                         <div id="explain-13" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>نظام التشغيل (System Software) هو الوسيط بين البرامج اللي بتستخدمها والهاردوير. هو اللي بيخلي البرامج تتكلم مع الأجهزة المادية.</span>
+                            <span>نظام التشغيل (System Software) هو الوسيط بين البرامج اللي بتستخدمها والهاردوير. هو
+                                اللي بيخلي البرامج تتكلم مع الأجهزة المادية.</span>
                         </div>
                     </div>
                 </div>
@@ -898,7 +1158,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">Information technology refers to any technology that helps produce, manipulate, store, communicate, and/or disseminate information.</h4>
+                        <h4 class="text-xl font-semibold mb-4">Information technology refers to any technology that
+                            helps produce, manipulate, store, communicate, and/or disseminate information.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">True</div>
@@ -908,18 +1169,20 @@
                         <!-- Visual Element (SVG) -->
                         <div class="mb-4">
                             <svg width="300" height="100" viewBox="0 0 300 100">
-                                <circle cx="70" cy="50" r="35" fill="#10B981" opacity="0.2"/>
+                                <circle cx="70" cy="50" r="35" fill="#10B981" opacity="0.2" />
                                 <text x="50" y="58" fill="#34D399" font-size="18" font-weight="bold">TRUE</text>
 
-                                <circle cx="230" cy="50" r="35" fill="#ef4444" opacity="0.2"/>
+                                <circle cx="230" cy="50" r="35" fill="#ef4444" opacity="0.2" />
                                 <text x="200" y="58" fill="#F87171" font-size="18" font-weight="bold">FALSE</text>
                             </svg>
                         </div>
 
-                        <button onclick="toggleAnswer(14)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(14)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(14)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(14)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -932,7 +1195,8 @@
 
                         <div id="explain-14" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>صح! تكنولوجيا المعلومات (IT) هي أي تكنولوجيا بتساعدك تنتج أو تعالج أو تخزن أو تنقل المعلومات. دي التعريف الأساسي للـ IT.</span>
+                            <span>صح! تكنولوجيا المعلومات (IT) هي أي تكنولوجيا بتساعدك تنتج أو تعالج أو تخزن أو تنقل
+                                المعلومات. دي التعريف الأساسي للـ IT.</span>
                         </div>
                     </div>
                 </div>
@@ -947,7 +1211,8 @@
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h4 class="text-xl font-semibold mb-4">A computer is defined as a non-programmable, single-use machine that accepts data.</h4>
+                        <h4 class="text-xl font-semibold mb-4">A computer is defined as a non-programmable, single-use
+                            machine that accepts data.</h4>
 
                         <div class="space-y-2 mb-4">
                             <div class="choice-item">True</div>
@@ -957,10 +1222,12 @@
                         <!-- Canvas Element -->
                         <canvas id="canvas-15" width="250" height="90" class="mb-4"></canvas>
 
-                        <button onclick="toggleAnswer(15)" class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
+                        <button onclick="toggleAnswer(15)"
+                            class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition">
                             <i class="fas fa-lightbulb mr-2"></i>Show Answer
                         </button>
-                        <button onclick="toggleExplain(15)" class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
+                        <button onclick="toggleExplain(15)"
+                            class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2">
                             <i class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)
                         </button>
 
@@ -973,7 +1240,8 @@
 
                         <div id="explain-15" class="egyptian-expl">
                             <i class="fas fa-comment-dots"></i>
-                            <span>غلط! الكمبيوتر هو آلة قابلة للبرمجة (Programmable) ومتعددة الاستخدام (Multi-use)، مش استخدام واحد بس. ده اللي بيميزه عن الآلات البسيطة.</span>
+                            <span>غلط! الكمبيوتر هو آلة قابلة للبرمجة (Programmable) ومتعددة الاستخدام (Multi-use)، مش
+                                استخدام واحد بس. ده اللي بيميزه عن الآلات البسيطة.</span>
                         </div>
                     </div>
                 </div>
@@ -983,7 +1251,8 @@
 
         <!-- Completion Notice -->
         <div class="text-center mt-16 mb-8 glass-card p-8 rounded-xl" data-aos="fade-up">
-            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neon-green to-neon-blue flex items-center justify-center">
+            <div
+                class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neon-green to-neon-blue flex items-center justify-center">
                 <i class="fas fa-trophy text-white text-3xl"></i>
             </div>
             <h3 class="text-2xl font-bold text-gradient mb-2">Exam 01 Complete!</h3>
@@ -1002,11 +1271,20 @@
 
     <!-- JavaScript -->
     <script>
-        // Initialize AOS
+        // Initialize AOS with enhanced settings
         AOS.init({
             duration: 800,
+            easing: 'ease-out-cubic',
             once: true,
             offset: 100
+        });
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
         });
 
         // Toggle Answer Function
@@ -1022,7 +1300,7 @@
         }
 
         // Draw Canvas Visualizations
-        window.onload = function() {
+        window.onload = function () {
             // Canvas 2 - Operating System
             const ctx2 = document.getElementById('canvas-2')?.getContext('2d');
             if (ctx2) {

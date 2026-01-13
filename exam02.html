@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Fundamentals - Exam 02</title>
+  <meta name="description" content="Comprehensive IT Exam - Chapter 2 & Chapter 3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              green: '#10B981',
+              blue: '#3B82F6',
+              purple: '#8B5CF6',
+              red: '#ef4444',
+              amber: '#f59e0b',
+            },
+            dark: {
+              bg: '#020617',
+              card: '#0F172A',
+              border: '#1E293B',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            float: 'float 3s ease-in-out infinite',
+            'spin-slow': 'spin 8s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Floating gradient orbs */
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      right: -100px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      animation: float1 20s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: 20%;
+      left: -80px;
+      background: linear-gradient(135deg, #10B981, #3B82F6);
+      animation: float2 25s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 250px;
+      height: 250px;
+      top: 50%;
+      right: 10%;
+      background: linear-gradient(135deg, #F59E0B, #EF4444);
+      animation: float1 18s ease-in-out infinite reverse;
+    }
+
+    @keyframes float1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-30px, 30px) scale(1.1);
+      }
+    }
+
+    @keyframes float2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(40px, -20px) scale(1.05);
+      }
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.3),
+        inset 0 0 20px rgba(59, 130, 246, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .glass-header {
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #F472B6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradient-shift 5s ease-in-out infinite;
+    }
+
+    @keyframes gradient-shift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6, #10B981);
+      z-index: 100;
+      transition: width 0.3s ease;
+    }
+
+    .egyptian-expl {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
+      border-right: 4px solid #fbbf24;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 0.75rem;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      color: #fcd34d;
+      font-size: 0.95rem;
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.1);
+    }
+
+    .egyptian-expl.show {
+      display: flex;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .answer-container {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.3s ease;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.02));
+      border-radius: 0.75rem;
+    }
+
+    .answer-container.show {
+      max-height: 200px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .choice-item {
+      padding: 0.875rem 1rem;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 0.75rem;
+      margin: 0.5rem 0;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), transparent);
+      transition: width 0.3s;
+    }
+
+    .choice-item:hover::before {
+      width: 100%;
+    }
+
+    .choice-item:hover {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateX(5px);
+    }
+
+    /* Enhanced question badge */
+    .q-badge {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+
+    /* SVG container styling */
+    .svg-container {
+      padding: 1rem;
+      background: rgba(11, 17, 33, 0.6);
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+  <!-- Floating Orbs -->
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+  <header class="glass-header fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+            <i class="fas fa-graduation-cap text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gradient">IT Fundamentals</h1>
+            <p class="text-xs text-gray-400">Exam 02 - Chapter 2 & 3</p>
+          </div>
+        </div>
+        <div>
+          <a href="#top" class="px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue hover:bg-neon-blue/20 transition"><i
+              class="fas fa-arrow-up mr-2"></i>Top</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="pt-24 pb-12 px-6 max-w-5xl mx-auto" id="top">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <h2 class="text-5xl font-bold text-gradient mb-4">Exam 02</h2>
+      <p class="text-gray-400 text-lg">Internet, Web, E‑Commerce & Application Software</p>
+
+    </div>
+
+    <!-- MCQ: Chapter 2 -->
+    <section class="mb-12">
+      <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-neon-blue/20 flex items-center justify-center">
+          <i class="fas fa-network-wired text-neon-blue"></i>
+        </span>
+        Multiple Choice – Chapter 2
+      </h3>
+
+      <!-- Q1 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">01</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The network that connects computers all over the world.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) CERN</div>
+              <div class="choice-item">B) Internet</div>
+              <div class="choice-item">C) LAN</div>
+              <div class="choice-item">D) web</div>
+            </div>
+            <div class="svg-container mb-4">
+              <svg width="300" height="140" viewBox="0 0 300 140">
+                <defs>
+                  <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#10B981;stop-opacity:0.5" />
+                    <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.2" />
+                  </linearGradient>
+                  <filter id="glowGlobe">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                    <feMerge>
+                      <feMergeNode in="coloredBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <circle cx="150" cy="70" r="50" fill="url(#globeGrad)" filter="url(#glowGlobe)" />
+                <circle cx="150" cy="70" r="50" stroke="#34D399" stroke-width="2" fill="none" />
+                <ellipse cx="150" cy="70" rx="50" ry="20" stroke="#60A5FA" stroke-width="1" fill="none" opacity="0.6" />
+                <ellipse cx="150" cy="70" rx="30" ry="50" stroke="#60A5FA" stroke-width="1" fill="none" opacity="0.6" />
+                <line x1="150" y1="20" x2="150" y2="120" stroke="#60A5FA" stroke-width="1" opacity="0.5" />
+                <circle cx="50" cy="40" r="12" fill="rgba(59,130,246,0.3)" stroke="#3B82F6" stroke-width="1.5" />
+                <circle cx="250" cy="40" r="12" fill="rgba(139,92,246,0.3)" stroke="#8B5CF6" stroke-width="1.5" />
+                <circle cx="50" cy="100" r="12" fill="rgba(239,68,68,0.3)" stroke="#EF4444" stroke-width="1.5" />
+                <circle cx="250" cy="100" r="12" fill="rgba(245,158,11,0.3)" stroke="#F59E0B" stroke-width="1.5" />
+                <line x1="62" y1="40" x2="100" y2="55" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="3,2" />
+                <line x1="238" y1="40" x2="200" y2="55" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="3,2" />
+                <line x1="62" y1="100" x2="100" y2="85" stroke="#F87171" stroke-width="1.5" stroke-dasharray="3,2" />
+                <line x1="238" y1="100" x2="200" y2="85" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="3,2" />
+                <text x="130" y="75" fill="#34D399" font-size="14" font-weight="bold">Internet</text>
+                <text x="35" y="44" fill="#60A5FA" font-size="9">PC</text>
+                <text x="240" y="44" fill="#A78BFA" font-size="9">PC</text>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(1)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(1)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-1" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) Internet</span></div>
+            </div>
+            <div id="explain-1" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الإنترنت هو الشبكة
+                العالمية اللي موصلة ملايين الأجهزة والشبكات ببعض في كل حتّة في العالم.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">02</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The rules for exchanging data between computers.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) DSL</div>
+              <div class="choice-item">B) protocols</div>
+              <div class="choice-item">C) web</div>
+              <div class="choice-item">D) WWW</div>
+            </div>
+            <canvas id="canvas-2-2" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(2)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(2)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-2" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) protocols</span></div>
+            </div>
+            <div id="explain-2" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>البروتوكولز هي القواعد
+                اللي بتنظم إزاي الأجهزة تبعت وتستقبل بيانات عالنت عشان يفهموا بعض من غير لخبطة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">03</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Using file transfer utility software, you can copy files to your
+              computer from specially configured servers on the Internet. This is called:</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) downloading</div>
+              <div class="choice-item">B) filtering</div>
+              <div class="choice-item">C) blogging</div>
+              <div class="choice-item">D) uploading</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="20" y="60" width="70" height="40" fill="#3B82F6" opacity="0.25" rx="5" />
+                <text x="28" y="85" fill="#60A5FA" font-size="11">Your PC</text>
+                <ellipse cx="190" cy="35" rx="45" ry="22" fill="#10B981" opacity="0.2" />
+                <text x="172" y="40" fill="#34D399" font-size="11">Server</text>
+                <line x1="190" y1="50" x2="55" y2="70" stroke="#A78BFA" stroke-width="2" marker-end="url(#arrowhead)" />
+                <text x="110" y="65" fill="#A78BFA" font-size="11">download</text>
+                <defs>
+                  <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#A78BFA" />
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(3)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(3)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-3" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) downloading</span></div>
+            </div>
+            <div id="explain-3" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>لما تنقل ملف من السيرفر
+                لجهازك ده اسمه Download. العكس Upload لما ترفع أنت الحاجة عالنت.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">04</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Client-based e-mail accounts require this special program to be
+              installed on your computer.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) e-mail client</div>
+              <div class="choice-item">B) hyperlink</div>
+              <div class="choice-item">C) JavaScript</div>
+              <div class="choice-item">D) utility</div>
+            </div>
+            <canvas id="canvas-2-4" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(4)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(4)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-4" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) e-mail client</span></div>
+            </div>
+            <div id="explain-4" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الإيميل الكلاينت زي
+                Outlook أو Thunderbird برنامج بينزل على الجهاز عشان تدير من خلاله حسابات الإيميل بتاعتك.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">05</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Communities of individuals who share a common interest typically
+              create Facebook</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) clients</div>
+              <div class="choice-item">B) groups</div>
+              <div class="choice-item">C) pages</div>
+              <div class="choice-item">D) profiles</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="20" y="25" width="80" height="60" fill="#3B82F6" opacity="0.2" rx="6" />
+                <rect x="100" y="25" width="80" height="60" fill="#3B82F6" opacity="0.2" rx="6" />
+                <rect x="180" y="25" width="60" height="60" fill="#3B82F6" opacity="0.2" rx="6" />
+                <text x="30" y="60" fill="#60A5FA" font-size="11">Group A</text>
+                <text x="110" y="60" fill="#60A5FA" font-size="11">Group B</text>
+                <text x="190" y="60" fill="#60A5FA" font-size="11">Group C</text>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(5)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(5)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-5" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) groups</span></div>
+            </div>
+            <div id="explain-5" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>لما ناس ليها نفس الاهتمام
+                يتجمعوا على فيسبوك بيعملوا Group عشان يتكلموا ويشاركوا محتوى بينهم.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">06</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Type of e-mail account that does not require an e-mail program to be
+              installed on a user's computer is:</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) blog-based</div>
+              <div class="choice-item">B) client-based</div>
+              <div class="choice-item">C) utility-based</div>
+              <div class="choice-item">D) web-based</div>
+            </div>
+            <canvas id="canvas-2-6" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(6)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(6)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-6" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) web-based</span></div>
+            </div>
+            <div id="explain-6" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الإيميل الويب‑بيزد زي
+                Gmail أو Outlook Web بتفتحه من المتصفح من غير ما تنزل برنامج على الجهاز.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">07</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The most popular microblogging site:</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) LinkedIn</div>
+              <div class="choice-item">B) Google+</div>
+              <div class="choice-item">C) Twitter</div>
+              <div class="choice-item">D) Wikipedia</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="40" y="30" width="180" height="50" fill="#0ea5e9" opacity="0.3" rx="8" />
+                <text x="95" y="60" fill="#e0f2fe" font-size="14">Microblog Post</text>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(7)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(7)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-7" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Twitter</span></div>
+            </div>
+            <div id="explain-7" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>تويتر مثال على
+                Microblogging لأن البوستات قصيرة وسريعة زي التغريدة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">08</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">These programs continually look for new information and update search
+              services' database programs.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) filters</div>
+              <div class="choice-item">B) IM</div>
+              <div class="choice-item">C) spiders</div>
+              <div class="choice-item">D) wikis</div>
+            </div>
+            <canvas id="canvas-2-8" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(8)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(8)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-8" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) spiders</span></div>
+            </div>
+            <div id="explain-8" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Spiders أو Crawlers
+                هي برامج بتلف عالويب تدور على صفحات جديدة وتحدّث قاعدة بيانات محركات البحث.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">09</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Using a keyword, a search engine returns a list of related sites
+              known as:</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) blogs</div>
+              <div class="choice-item">B) hits</div>
+              <div class="choice-item">C) podcasts</div>
+              <div class="choice-item">D) strikes</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="30" y="25" width="200" height="18" fill="#1f2937" rx="4" />
+                <text x="40" y="38" fill="#9ca3af" font-size="11">Search: keyword</text>
+                <rect x="30" y="50" width="200" height="12" fill="#60A5FA" opacity="0.3" rx="3" />
+                <rect x="30" y="66" width="200" height="12" fill="#60A5FA" opacity="0.25" rx="3" />
+                <rect x="30" y="82" width="200" height="12" fill="#60A5FA" opacity="0.2" rx="3" />
+                <text x="40" y="59" fill="#BFDBFE" font-size="10">Hit 1</text>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(9)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(9)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-9" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) hits</span></div>
+            </div>
+            <div id="explain-9" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>نتايج البحث اللي بتظهر لك
+                بعد ما تكتب كلمة في محرك البحث اسمها Hits.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">10</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This is the Internet's equivalent to traditional cash.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) digital cash</div>
+              <div class="choice-item">B) e-commerce</div>
+              <div class="choice-item">C) ftp</div>
+              <div class="choice-item">D) Internet dollars</div>
+            </div>
+            <canvas id="canvas-2-10" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(10)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(10)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-10" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) digital cash</span></div>
+            </div>
+            <div id="explain-10" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Digital Cash هو فلوس
+                إلكترونية بتستخدمها في الشراء أونلاين بدل الفلوس الورق العادية.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MCQ: Chapter 3 -->
+    <section class="mb-12">
+      <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-neon-purple/20 flex items-center justify-center">
+          <i class="fas fa-desktop text-neon-purple"></i>
+        </span>
+        Multiple Choice – Chapter 3
+      </h3>
+
+      <!-- Q11 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">11</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This type of software works with end users, application software, and
+              computer hardware to handle the majority of technical details.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) application</div>
+              <div class="choice-item">B) specialized</div>
+              <div class="choice-item">C) system</div>
+              <div class="choice-item">D) utility</div>
+            </div>
+            <canvas id="canvas-3-11" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(11)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(11)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-11" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) system</span></div>
+            </div>
+            <div id="explain-11" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ System Software هو
+                اللي ماسك التفاصيل الفنية للكمبيوتر وبيخلي البرامج والمستخدم يشتغلوا بسهولة من غير ما يشيلوا هم التفاصيل
+                التقنية.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">12</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">A rectangular area that can contain a document, program, or message.
+            </h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) dialog box</div>
+              <div class="choice-item">B) form</div>
+              <div class="choice-item">C) frame</div>
+              <div class="choice-item">D) window</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="40" y="25" width="180" height="70" fill="#111827" rx="8" />
+                <rect x="40" y="25" width="180" height="16" fill="#1f2937" rx="8" />
+                <circle cx="55" cy="33" r="3" fill="#ef4444" />
+                <circle cx="67" cy="33" r="3" fill="#f59e0b" />
+                <circle cx="79" cy="33" r="3" fill="#10b981" />
+                <text x="120" y="37" fill="#9ca3af" font-size="10">Window</text>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(12)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(12)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-12" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) window</span></div>
+            </div>
+            <div id="explain-12" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الويندو هي النافذة اللي
+                بيظهر فيها البرنامج أو المستند على الشاشة، المستطيل اللي متعودين نشوفه في كل البرامج.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">13</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Programs that create text-based documents.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) DBMS</div>
+              <div class="choice-item">B) suites</div>
+              <div class="choice-item">C) spreadsheet</div>
+              <div class="choice-item">D) word processors</div>
+            </div>
+            <canvas id="canvas-3-13" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(13)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(13)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-13" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) word processors</span></div>
+            </div>
+            <div id="explain-13" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>برامج معالجة النصوص زي
+                Microsoft Word مسؤولة عن إنشاء وتعديل المستندات النصية.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">14</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Programs that organize, analyze, and graph numerical data such as
+              budgets and financial reports.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) DBMS</div>
+              <div class="choice-item">B) suites</div>
+              <div class="choice-item">C) spreadsheet</div>
+              <div class="choice-item">D) word processors</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="30" y="25" width="200" height="60" fill="#111827" rx="6" />
+                <line x1="50" y1="70" x2="210" y2="70" stroke="#374151" />
+                <line x1="50" y1="50" x2="210" y2="50" stroke="#374151" />
+                <line x1="50" y1="30" x2="210" y2="30" stroke="#374151" />
+                <text x="60" y="45" fill="#9CA3AF" font-size="10">100</text>
+                <text x="60" y="65" fill="#9CA3AF" font-size="10">50</text>
+                <rect x="120" y="40" width="20" height="30" fill="#3B82F6" />
+                <rect x="160" y="35" width="20" height="35" fill="#10B981" />
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(14)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(14)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-14" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) spreadsheet</span></div>
+            </div>
+            <div id="explain-14" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>برامج الجداول
+                الإلكترونية زي Excel بتتعامل مع أرقام؛ تنظيم، معادلات، ورسوم بيانية.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">15</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Program that allows you to mix text and graphics to create
+              publications of professional quality.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) database</div>
+              <div class="choice-item">B) desktop publishing</div>
+              <div class="choice-item">C) presentation</div>
+              <div class="choice-item">D) productivity</div>
+            </div>
+            <canvas id="canvas-3-15" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(15)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(15)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-15" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) desktop publishing</span></div>
+            </div>
+            <div id="explain-15" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>برامج الـ Desktop
+                Publishing زي InDesign بتستخدمها لما تحب تصمّم مجلات، بروشورات، أو مطبوعات بروفيشنال.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">16</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The type of image that consists of geometric shapes.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bitmap</div>
+              <div class="choice-item">B) raster</div>
+              <div class="choice-item">C) ribbon</div>
+              <div class="choice-item">D) vector</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="40" y="30" width="40" height="40" fill="#3B82F6" />
+                <circle cx="120" cy="50" r="20" fill="#10B981" />
+                <polygon points="170,70 210,30 210,70" fill="#F59E0B" />
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(16)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(16)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-16" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) vector</span></div>
+            </div>
+            <div id="explain-16" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الصور الفيكتور معمولة من
+                أشكال هندسية (خطوط ودواير ومربعات) مش بيكسلات، عشان كده تكبرها من غير ما تبكسل.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">17</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">An online diary or commentary.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bitmap</div>
+              <div class="choice-item">B) blog</div>
+              <div class="choice-item">C) HTML</div>
+              <div class="choice-item">D) vector</div>
+            </div>
+            <canvas id="canvas-3-17" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(17)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(17)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-17" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) blog</span></div>
+            </div>
+            <div id="explain-17" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>البلوج هو موقع أو صفحة
+                شخص بيكتب فيها يومياته أو مقالات وتعليقات بشكل مستمر.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">18</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Programs that combine a variety of visual objects to create
+              attractive, visually interesting presentations.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) DBMS</div>
+              <div class="choice-item">B) presentation graphics</div>
+              <div class="choice-item">C) spreadsheet</div>
+              <div class="choice-item">D) word processor</div>
+            </div>
+            <div class="mb-4">
+              <svg width="260" height="110" viewBox="0 0 260 110">
+                <rect x="40" y="25" width="180" height="70" fill="#111827" rx="8" />
+                <rect x="55" y="35" width="60" height="35" fill="#3B82F6" opacity="0.7" />
+                <circle cx="155" cy="60" r="15" fill="#10B981" opacity="0.7" />
+                <text x="70" y="82" fill="#E5E7EB" font-size="10">Slide</text>
+              </svg>
+            </div>
+            <button onclick="toggleAnswer(18)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(18)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-18" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) presentation graphics</span></div>
+            </div>
+            <div id="explain-18" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>برامج العروض التقديمية
+                زي PowerPoint بتجمع نصوص وصور وأشكال عشان تعمل Slides جذابة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q19 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">19</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Graphics that typically appear as black and white boxes that
+              automatically link mobile devices to various content.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Flash</div>
+              <div class="choice-item">B) animation</div>
+              <div class="choice-item">C) vector</div>
+              <div class="choice-item">D) QR codes</div>
+            </div>
+            <canvas id="canvas-3-19" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(19)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(19)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-19" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) QR codes</span></div>
+            </div>
+            <div id="explain-19" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>QR Code هو كود مربع أسود
+                وأبيض بتصوره بالموبايل يفتح لك لينك أو معلومات معينة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">20</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Also known as an online suite.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) cloud</div>
+              <div class="choice-item">B) integrated</div>
+              <div class="choice-item">C) office</div>
+              <div class="choice-item">D) utility</div>
+            </div>
+            <canvas id="canvas-3-20" width="260" height="90" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(20)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(20)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>Explain (Egyptian Arabic)</button>
+            <div id="answer-20" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) cloud</span></div>
+            </div>
+            <div id="explain-20" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>السويت الأونلاين هو
+                Cloud Suite زي Google Workspace؛ برامج موجودة على الإنترنت مش متثبتة على جهازك.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion -->
+    <div class="text-center mt-16 mb-8 glass-card p-8 rounded-xl" data-aos="fade-up">
+      <div
+        class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neon-green to-neon-blue flex items-center justify-center">
+        <i class="fas fa-trophy text-white text-3xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gradient mb-2">Exam 02 Complete!</h3>
+      <p class="text-gray-400 mb-4">20 questions from Chapter 2 & Chapter 3 – Internet and Application Software</p>
+      <p class="text-sm text-gray-500">Continue with Exam 03 and Exam 04 for the remaining chapters.</p>
+    </div>
+  </main>
+  <footer class="glass-header mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-400 text-sm">
+      <p>© 2026 IT Fundamentals Exam System | Created with ❤️ for Learning</p>
+    </div>
+  </footer>
+  <script>
+    // Enhanced AOS initialization
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 100 });
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    function toggleAnswer(id) {
+      const el = document.getElementById('answer-' + id);
+      if (el) el.classList.toggle('show');
+    }
+    function toggleExplain(id) {
+      const el = document.getElementById('explain-' + id);
+      if (el) el.classList.toggle('show');
+    }
+    window.onload = function () {
+      // Canvas 2-2: Protocols
+      const c2 = document.getElementById('canvas-2-2')?.getContext('2d');
+      if (c2) {
+        const grad = c2.createLinearGradient(30, 0, 230, 0);
+        grad.addColorStop(0, 'rgba(59,130,246,0.35)');
+        grad.addColorStop(1, 'rgba(139,92,246,0.2)');
+        c2.fillStyle = grad;
+        c2.beginPath();
+        c2.roundRect(30, 25, 200, 50, 10);
+        c2.fill();
+        c2.fillStyle = '#93C5FD';
+        c2.font = 'bold 12px Inter';
+        c2.fillText('Computer A ↔ Protocols ↔ Computer B', 40, 55);
+      }
+      // Canvas 2-4: Email Client
+      const c24 = document.getElementById('canvas-2-4')?.getContext('2d');
+      if (c24) {
+        const grad = c24.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(16,185,129,0.35)');
+        grad.addColorStop(1, 'rgba(59,130,246,0.2)');
+        c24.fillStyle = grad;
+        c24.beginPath();
+        c24.roundRect(40, 20, 180, 55, 10);
+        c24.fill();
+        c24.fillStyle = '#6EE7B7';
+        c24.font = 'bold 15px Inter';
+        c24.fillText('📧 E-mail Client', 90, 52);
+      }
+      // Canvas 2-6: Web-based Email
+      const c26 = document.getElementById('canvas-2-6')?.getContext('2d');
+      if (c26) {
+        const grad = c26.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(59,130,246,0.25)');
+        grad.addColorStop(1, 'rgba(139,92,246,0.15)');
+        c26.fillStyle = grad;
+        c26.beginPath();
+        c26.roundRect(25, 25, 210, 50, 10);
+        c26.fill();
+        c26.fillStyle = '#93C5FD';
+        c26.font = 'bold 12px Inter';
+        c26.fillText('🌐 Browser + Webmail', 65, 55);
+      }
+      // Canvas 2-8: Web Spider
+      const c28 = document.getElementById('canvas-2-8')?.getContext('2d');
+      if (c28) {
+        c28.fillStyle = 'rgba(17,24,39,0.8)';
+        c28.beginPath();
+        c28.roundRect(30, 15, 200, 60, 10);
+        c28.fill();
+        // Spider web pattern
+        c28.strokeStyle = '#FBBF24';
+        c28.lineWidth = 1;
+        for (let i = 0; i < 5; i++) {
+          c28.beginPath();
+          c28.arc(130, 45, 10 + i * 8, 0, Math.PI * 2);
+          c28.stroke();
+        }
+        c28.fillStyle = '#E5E7EB';
+        c28.font = 'bold 11px Inter';
+        c28.fillText('🕷️ Web Spider', 88, 85);
+      }
+      // Canvas 2-10: Digital Cash
+      const c210 = document.getElementById('canvas-2-10')?.getContext('2d');
+      if (c210) {
+        const grad = c210.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(251,191,36,0.35)');
+        grad.addColorStop(1, 'rgba(245,158,11,0.2)');
+        c210.fillStyle = grad;
+        c210.beginPath();
+        c210.roundRect(40, 25, 180, 50, 10);
+        c210.fill();
+        c210.fillStyle = '#FBBF24';
+        c210.font = 'bold 14px Inter';
+        c210.fillText('💵 Digital Cash', 95, 55);
+      }
+      // Canvas 3-11: System Software
+      const c311 = document.getElementById('canvas-3-11')?.getContext('2d');
+      if (c311) {
+        // Layer stack
+        const colors = ['rgba(59,130,246,0.3)', 'rgba(139,92,246,0.4)', 'rgba(16,185,129,0.3)'];
+        const labels = ['Apps', 'System SW', 'Hardware'];
+        for (let i = 0; i < 3; i++) {
+          c311.fillStyle = colors[i];
+          c311.beginPath();
+          c311.roundRect(60, 15 + i * 25, 140, 22, 5);
+          c311.fill();
+          c311.fillStyle = '#E5E7EB';
+          c311.font = '11px Inter';
+          c311.fillText(labels[i], 105, 30 + i * 25);
+        }
+      }
+      // Canvas 3-13: Word Processor
+      const c313 = document.getElementById('canvas-3-13')?.getContext('2d');
+      if (c313) {
+        const grad = c313.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(59,130,246,0.35)');
+        grad.addColorStop(1, 'rgba(96,165,250,0.2)');
+        c313.fillStyle = grad;
+        c313.beginPath();
+        c313.roundRect(60, 15, 140, 70, 10);
+        c313.fill();
+        // Document lines
+        c313.fillStyle = 'rgba(255,255,255,0.5)';
+        for (let i = 0; i < 4; i++) {
+          c313.fillRect(75, 30 + i * 12, 90, 4);
+        }
+        c313.fillStyle = '#BFDBFE';
+        c313.font = 'bold 12px Inter';
+        c313.fillText('📄 Word Processor', 75, 80);
+      }
+      // Canvas 3-15: Desktop Publishing
+      const c315 = document.getElementById('canvas-3-15')?.getContext('2d');
+      if (c315) {
+        const grad = c315.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(147,51,234,0.35)');
+        grad.addColorStop(1, 'rgba(168,85,247,0.2)');
+        c315.fillStyle = grad;
+        c315.beginPath();
+        c315.roundRect(40, 15, 180, 60, 10);
+        c315.fill();
+        c315.fillStyle = '#E9D5FF';
+        c315.font = 'bold 13px Inter';
+        c315.fillText('🎨 Desktop Publishing', 70, 50);
+      }
+      // Canvas 3-17: Blog
+      const c317 = document.getElementById('canvas-3-17')?.getContext('2d');
+      if (c317) {
+        c317.fillStyle = 'rgba(17,24,39,0.8)';
+        c317.beginPath();
+        c317.roundRect(40, 15, 180, 60, 10);
+        c317.fill();
+        c317.fillStyle = '#F97316';
+        c317.font = 'bold 13px Inter';
+        c317.fillText('📝 Blog Post...', 90, 50);
+      }
+      // Canvas 3-19: QR Code
+      const c319 = document.getElementById('canvas-3-19')?.getContext('2d');
+      if (c319) {
+        c319.fillStyle = '#F9FAFB';
+        c319.beginPath();
+        c319.roundRect(85, 15, 90, 70, 8);
+        c319.fill();
+        c319.fillStyle = '#111827';
+        for (let i = 0; i < 5; i++) {
+          for (let j = 0; j < 5; j++) {
+            if ((i + j) % 2 === 0) c319.fillRect(93 + i * 14, 23 + j * 12, 10, 8);
+          }
+        }
+      }
+      // Canvas 3-20: Cloud Suite
+      const c320 = document.getElementById('canvas-3-20')?.getContext('2d');
+      if (c320) {
+        const grad = c320.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(56,189,248,0.3)');
+        grad.addColorStop(1, 'rgba(59,130,246,0.2)');
+        c320.fillStyle = grad;
+        c320.beginPath();
+        c320.roundRect(40, 20, 180, 55, 10);
+        c320.fill();
+        c320.fillStyle = '#E0F2FE';
+        c320.font = 'bold 14px Inter';
+        c320.fillText('☁️ Cloud Suite', 95, 52);
+      }
+    };
+  </script>
+</body>
+
+</html>

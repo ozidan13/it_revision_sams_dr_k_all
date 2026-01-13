@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Fundamentals - Exam 03</title>
+  <meta name="description" content="Comprehensive IT Exam - System Unit & Input/Output" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              green: '#10B981',
+              blue: '#3B82F6',
+              purple: '#8B5CF6',
+              red: '#ef4444',
+              amber: '#f59e0b',
+            },
+            dark: {
+              bg: '#020617',
+              card: '#0F172A',
+              border: '#1E293B',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Floating gradient orbs */
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      right: -100px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      animation: float1 20s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: 20%;
+      left: -80px;
+      background: linear-gradient(135deg, #10B981, #3B82F6);
+      animation: float2 25s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 250px;
+      height: 250px;
+      top: 50%;
+      right: 10%;
+      background: linear-gradient(135deg, #F59E0B, #EF4444);
+      animation: float1 18s ease-in-out infinite reverse;
+    }
+
+    @keyframes float1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-30px, 30px) scale(1.1);
+      }
+    }
+
+    @keyframes float2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(40px, -20px) scale(1.05);
+      }
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.3),
+        inset 0 0 20px rgba(59, 130, 246, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .glass-header {
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #F472B6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradient-shift 5s ease-in-out infinite;
+    }
+
+    @keyframes gradient-shift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3B82F6, #8B5CF6, #10B981);
+      z-index: 100;
+      transition: width 0.3s ease;
+    }
+
+    .egyptian-expl {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
+      border-right: 4px solid #fbbf24;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 0.75rem;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      color: #fcd34d;
+      font-size: 0.95rem;
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.1);
+    }
+
+    .egyptian-expl.show {
+      display: flex;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .answer-container {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.3s ease;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.02));
+      border-radius: 0.75rem;
+    }
+
+    .answer-container.show {
+      max-height: 200px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .choice-item {
+      padding: 0.875rem 1rem;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 0.75rem;
+      margin: 0.5rem 0;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.15), transparent);
+      transition: width 0.3s;
+    }
+
+    .choice-item:hover::before {
+      width: 100%;
+    }
+
+    .choice-item:hover {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(59, 130, 246, 0.4);
+      transform: translateX(5px);
+    }
+
+    /* Enhanced question badge */
+    .q-badge {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+  <!-- Floating Orbs -->
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+  <header class="glass-header fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center">
+            <i class="fas fa-graduation-cap text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gradient">IT Fundamentals</h1>
+            <p class="text-xs text-gray-400">Exam 03 - System Unit & I/O</p>
+          </div>
+        </div>
+        <div>
+          <a href="#top" class="px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue hover:bg-neon-blue/20 transition"><i
+              class="fas fa-arrow-up mr-2"></i>Top</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="pt-24 pb-12 px-6 max-w-5xl mx-auto" id="top">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <h2 class="text-5xl font-bold text-gradient mb-4">Exam 03</h2>
+      <p class="text-gray-400 text-lg">System Unit & Input/Output Devices</p>
+      <div
+        class="mt-4 inline-block px-6 py-2 rounded-full bg-neon-purple/10 text-neon-purple border border-neon-purple/20">
+        <i class="fas fa-tasks mr-2"></i>20 Questions
+      </div>
+    </div>
+
+    <!-- Chapter 5: System Unit -->
+    <section class="mb-12">
+      <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-neon-blue/20 flex items-center justify-center">
+          <i class="fas fa-microchip text-neon-blue"></i>
+        </span>
+        Chapter 5: System Unit
+      </h3>
+
+      <!-- Q1 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">01</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This container houses most of the electrical components for a
+              computer system.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) carrier package</div>
+              <div class="choice-item">B) system board</div>
+              <div class="choice-item">C) system unit</div>
+              <div class="choice-item">D) Unicode</div>
+            </div>
+            <canvas id="canvas-1" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(1)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(1)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-1" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) system unit</span></div>
+            </div>
+            <div id="explain-1" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ System Unit هو
+                الصندوق اللي فيه كل حاجة داخلية في الكمبيوتر زي المازربورد والبروسيسور والرامات.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">02</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The most popular mobile device.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) all-in-one</div>
+              <div class="choice-item">B) handheld</div>
+              <div class="choice-item">C) smartphone</div>
+              <div class="choice-item">D) ultrabook</div>
+            </div>
+            <canvas id="canvas-2" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(2)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(2)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-2" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) smartphone</span></div>
+            </div>
+            <div id="explain-2" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الموبايل (Smartphone)
+                أكتر جهاز محمول منتشر في العالم كله دلوقتي.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">03</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The mainboard, or motherboard, is also known as the</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) computer</div>
+              <div class="choice-item">B) board processor</div>
+              <div class="choice-item">C) mobile system</div>
+              <div class="choice-item">D) system board</div>
+            </div>
+            <canvas id="canvas-3" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(3)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(3)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-3" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) system board</span></div>
+            </div>
+            <div id="explain-3" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>المازربورد اسمها كمان
+                System Board، ودي اللوحة الأم اللي كل الحاجات بتتوصل عليها.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">04</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">How many bytes can a 32-bit-word computer access at one time?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) 1</div>
+              <div class="choice-item">B) 4</div>
+              <div class="choice-item">C) 8</div>
+              <div class="choice-item">D) 16</div>
+            </div>
+            <canvas id="canvas-4" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(4)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(4)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-4" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) 4</span></div>
+            </div>
+            <div id="explain-4" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>32-bit تساوي 4 bytes (لأن
+                كل byte = 8 bits، يعني 32÷8=4).</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">05</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">In a personal computer system, the central processing unit is
+              typically contained on a single</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bus</div>
+              <div class="choice-item">B) chip</div>
+              <div class="choice-item">C) module</div>
+              <div class="choice-item">D) RAM</div>
+            </div>
+            <canvas id="canvas-5" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(5)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(5)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-5" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) chip</span></div>
+            </div>
+            <div id="explain-5" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>البروسيسور (CPU) موجود
+                على شريحة واحدة (Chip)، هي دي اللي بنقول عليها Intel أو AMD مثلاً.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">06</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This type of memory divides large programs into parts and stores the
+              parts on a secondary storage device.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) direct</div>
+              <div class="choice-item">B) expanded</div>
+              <div class="choice-item">C) random-access</div>
+              <div class="choice-item">D) virtual</div>
+            </div>
+            <canvas id="canvas-6" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(6)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(6)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-6" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) virtual</span></div>
+            </div>
+            <div id="explain-6" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Virtual Memory
+                بتستخدم مساحة من الهارد كأنها رام لما الرام الحقيقية تمتلي.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">07</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Also known as NIC, this adapter card is used to connect a computer to
+              a network.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bus</div>
+              <div class="choice-item">B) expansion</div>
+              <div class="choice-item">C) graphics</div>
+              <div class="choice-item">D) network</div>
+            </div>
+            <canvas id="canvas-7" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(7)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(7)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-7" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) network</span></div>
+            </div>
+            <div id="explain-7" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>NIC = Network Interface
+                Card، دي الكارت اللي بتوصل الكمبيوتر بالشبكة سواء سلكي أو واي فاي.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">08</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This provides a pathway to connect parts of the CPU to each other.
+            </h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bus</div>
+              <div class="choice-item">B) Plug and Play</div>
+              <div class="choice-item">C) wired</div>
+              <div class="choice-item">D) wireless</div>
+            </div>
+            <canvas id="canvas-8" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(8)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(8)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-8" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) bus</span></div>
+            </div>
+            <div id="explain-8" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Bus هي الممرات اللي
+                بتوصل أجزاء الكمبيوتر ببعض وبتنقل البيانات بينهم.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">09</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The specialized port that connects musical instruments like an
+              electronic keyboard to a sound card.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) eSATA</div>
+              <div class="choice-item">B) HDMI</div>
+              <div class="choice-item">C) MIDI</div>
+              <div class="choice-item">D) Thunderbolt</div>
+            </div>
+            <canvas id="canvas-9" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(9)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(9)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-9" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) MIDI</span></div>
+            </div>
+            <div id="explain-9" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>MIDI = Musical Instrument
+                Digital Interface، بورت خاص بيوصل الآلات الموسيقية الإلكترونية بالكمبيوتر.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">10</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Computers can only recognize this type of electronic signal.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) analog</div>
+              <div class="choice-item">B) bus</div>
+              <div class="choice-item">C) digital</div>
+              <div class="choice-item">D) maximum</div>
+            </div>
+            <canvas id="canvas-10" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(10)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(10)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-10" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) digital</span></div>
+            </div>
+            <div id="explain-10" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الكمبيوتر بيفهم بس
+                الإشارات الرقمية Digital (0 و 1)، مش الإشارات Analog المستمرة.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input/Output Section -->
+    <section class="mb-12">
+      <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-neon-purple/20 flex items-center justify-center">
+          <i class="fas fa-keyboard text-neon-purple"></i>
+        </span>
+        Input & Output Devices
+      </h3>
+
+      <!-- Q11 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">11</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What does "Input" primarily refer to in computing?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Processed data displayed on a screen</div>
+              <div class="choice-item">B) Hardware components that store data</div>
+              <div class="choice-item">C) Data or instructions provided to a computer</div>
+              <div class="choice-item">D) Electrical signals sent from the CPU</div>
+            </div>
+            <canvas id="canvas-11" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(11)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(11)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-11" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Data or instructions provided to a
+                  computer</span></div>
+            </div>
+            <div id="explain-11" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Input هو البيانات أو
+                الأوامر اللي بتدخلها للكمبيوتر عشان يشتغل عليها.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">12</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Which of the following is listed as the "most common input device"?
+            </h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Mouse</div>
+              <div class="choice-item">B) Scanner</div>
+              <div class="choice-item">C) Keyboard</div>
+              <div class="choice-item">D) Digital camera</div>
+            </div>
+            <canvas id="canvas-12" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(12)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(12)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-12" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Keyboard</span></div>
+            </div>
+            <div id="explain-12" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الكيبورد أكتر أداة إدخال
+                مستخدمة في الكمبيوترات كلها.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">13</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Which of these is an example of a "Toggle key"?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Ctrl key</div>
+              <div class="choice-item">B) Alt key</div>
+              <div class="choice-item">C) Caps Lock key</div>
+              <div class="choice-item">D) Shift key</div>
+            </div>
+            <canvas id="canvas-13" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(13)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(13)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-13" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Caps Lock key</span></div>
+            </div>
+            <div id="explain-13" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>Caps Lock زرار Toggle
+                يعني تدوس عليه مرة يشتغل، تدوس مرة تانية يقفل.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">14</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What is the primary function of "Pointing devices"?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) To produce hard copy output</div>
+              <div class="choice-item">B) To convert sound into digital format</div>
+              <div class="choice-item">C) To control a pointer on the monitor and select items</div>
+              <div class="choice-item">D) To capture images for broadcast on the Internet</div>
+            </div>
+            <canvas id="canvas-14" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(14)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(14)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-14" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) To control a pointer on the monitor and
+                  select items</span></div>
+            </div>
+            <div id="explain-14" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>أجهزة التأشير زي الماوس
+                وظيفتها تتحكم في السهم على الشاشة وتختار الحاجات.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">15</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What indicates the clarity of a monitor?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Its physical dimensions</div>
+              <div class="choice-item">B) Its power consumption</div>
+              <div class="choice-item">C) Its resolution, measured in pixels</div>
+              <div class="choice-item">D) Its refresh rate</div>
+            </div>
+            <canvas id="canvas-15" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(15)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(15)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-15" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Its resolution, measured in pixels</span>
+              </div>
+            </div>
+            <div id="explain-15" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>وضوح الشاشة بيتقاس بالـ
+                Resolution (عدد البيكسلات)، كل ما زادت كل ما الصورة بقت أوضح.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">16</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Which type of printer "sprays droplets of ink" to produce images?
+            </h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Laser printer</div>
+              <div class="choice-item">B) Thermal printer</div>
+              <div class="choice-item">C) Ink-jet printer</div>
+              <div class="choice-item">D) Dot-matrix printer</div>
+            </div>
+            <canvas id="canvas-16" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(16)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(16)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-16" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Ink-jet printer</span></div>
+            </div>
+            <div id="explain-16" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>طابعة الإنك جيت بترش
+                قطرات حبر صغيرة عشان ترسم الصورة أو النص على الورق.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">17</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What is a "Plotter" primarily used for?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Producing inexpensive, low-quality text documents</div>
+              <div class="choice-item">B) Printing on heat-sensitive paper</div>
+              <div class="choice-item">C) Creating maps and architectural drawings</div>
+              <div class="choice-item">D) Connecting multiple computers in a network</div>
+            </div>
+            <canvas id="canvas-17" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(17)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(17)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-17" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Creating maps and architectural
+                  drawings</span></div>
+            </div>
+            <div id="explain-17" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Plotter طابعة كبيرة
+                متخصصة في رسم الخرائط والرسومات الهندسية الضخمة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">18</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Which of the following is a common component of "Audio Output
+              Devices"?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Trackball</div>
+              <div class="choice-item">B) Sound card</div>
+              <div class="choice-item">C) Optical scanner</div>
+              <div class="choice-item">D) Joystick</div>
+            </div>
+            <canvas id="canvas-18" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(18)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(18)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-18" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) Sound card</span></div>
+            </div>
+            <div id="explain-18" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>كارت الصوت (Sound Card)
+                هو المسؤول عن إخراج الصوت من الكمبيوتر للسماعات.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q19 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">19</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What is a key benefit of "Combination Input/Output Devices"?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) They are always wireless</div>
+              <div class="choice-item">B) They require less power</div>
+              <div class="choice-item">C) They save room and can handle specialized applications</div>
+              <div class="choice-item">D) They only work with specific software</div>
+            </div>
+            <canvas id="canvas-19" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(19)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(19)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-19" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) They save room and can handle specialized
+                  applications</span></div>
+            </div>
+            <div id="explain-19" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الأجهزة المدمجة
+                (Input/Output) زي التاتش سكرين بتوفر مساحة وبتكون مفيدة في تطبيقات متخصصة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-purple/10 flex items-center justify-center"><span
+                class="text-neon-purple font-bold">20</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The binary system consists of only two digits, 0 or 1, called a</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bit</div>
+              <div class="choice-item">B) byte</div>
+              <div class="choice-item">C) character</div>
+              <div class="choice-item">D) number</div>
+            </div>
+            <canvas id="canvas-20" width="260" height="100" class="mb-4"></canvas>
+            <button onclick="toggleAnswer(20)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(20)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-20" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) bit</span></div>
+            </div>
+            <div id="explain-20" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Bit هو أصغر وحدة
+                تخزين، قيمته إما 0 أو 1. و 8 bits بيعملوا Byte واحد.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion -->
+    <div class="text-center mt-16 mb-8 glass-card p-8 rounded-xl" data-aos="fade-up">
+      <div
+        class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-neon-green to-neon-blue flex items-center justify-center">
+        <i class="fas fa-trophy text-white text-3xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gradient mb-2">Exam 03 Complete!</h3>
+      <p class="text-gray-400 mb-4">20 questions covering System Unit & Input/Output</p>
+      <p class="text-sm text-gray-500">Great progress! Review your answers and prepare for the final exam.</p>
+    </div>
+  </main>
+  <footer class="glass-header mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-400 text-sm">
+      <p>© 2026 IT Fundamentals Exam System | Created with ❤️ for Learning</p>
+    </div>
+  </footer>
+  <script>
+    // Enhanced AOS initialization
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 100 });
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    function toggleAnswer(id) {
+      const el = document.getElementById('answer-' + id);
+      if (el) el.classList.toggle('show');
+    }
+    function toggleExplain(id) {
+      const el = document.getElementById('explain-' + id);
+      if (el) el.classList.toggle('show');
+    }
+    window.onload = function () {
+      // Helper function for rounded rectangles
+      const drawRoundRect = (ctx, x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fill();
+      };
+
+      // Q1: System Unit - Computer Tower
+      const c1 = document.getElementById('canvas-1')?.getContext('2d');
+      if (c1) {
+        const grad = c1.createLinearGradient(0, 0, 260, 0);
+        grad.addColorStop(0, 'rgba(59,130,246,0.3)');
+        grad.addColorStop(1, 'rgba(139,92,246,0.2)');
+        c1.fillStyle = grad;
+        drawRoundRect(c1, 90, 10, 80, 80, 8);
+        c1.fillStyle = '#1F2937';
+        drawRoundRect(c1, 95, 15, 70, 70, 5);
+        c1.fillStyle = '#3B82F6';
+        c1.fillRect(100, 25, 60, 5);
+        c1.fillStyle = '#10B981';
+        c1.fillRect(100, 35, 30, 5);
+        c1.fillStyle = '#93C5FD';
+        c1.font = 'bold 11px Inter';
+        c1.fillText('System Unit', 100, 70);
+      }
+
+      // Q2: Smartphone
+      const c2 = document.getElementById('canvas-2')?.getContext('2d');
+      if (c2) {
+        c2.fillStyle = '#1F2937';
+        drawRoundRect(c2, 105, 10, 50, 80, 10);
+        const grad = c2.createLinearGradient(110, 0, 150, 0);
+        grad.addColorStop(0, 'rgba(16,185,129,0.4)');
+        grad.addColorStop(1, 'rgba(59,130,246,0.4)');
+        c2.fillStyle = grad;
+        drawRoundRect(c2, 110, 18, 40, 60, 5);
+        c2.fillStyle = '#10B981';
+        c2.font = 'bold 11px Inter';
+        c2.fillText('📱 Smartphone', 88, 95);
+      }
+
+      // Q3: System Board / Motherboard
+      const c3 = document.getElementById('canvas-3')?.getContext('2d');
+      if (c3) {
+        c3.fillStyle = 'rgba(16,185,129,0.25)';
+        drawRoundRect(c3, 60, 15, 140, 70, 5);
+        c3.fillStyle = '#374151';
+        c3.fillRect(75, 30, 50, 35);
+        c3.fillRect(140, 35, 40, 25);
+        c3.fillStyle = '#FBBF24';
+        for (let i = 0; i < 8; i++) c3.fillRect(75 + i * 8, 70, 4, 8);
+        c3.fillStyle = '#6EE7B7';
+        c3.font = 'bold 10px Inter';
+        c3.fillText('System Board', 98, 60);
+      }
+
+      // Q4: 32-bit = 4 bytes
+      const c4 = document.getElementById('canvas-4')?.getContext('2d');
+      if (c4) {
+        const colors = ['#3B82F6', '#8B5CF6', '#10B981', '#F59E0B'];
+        for (let i = 0; i < 4; i++) {
+          c4.fillStyle = colors[i] + '66';
+          drawRoundRect(c4, 50 + i * 42, 30, 38, 40, 5);
+          c4.fillStyle = colors[i];
+          c4.font = 'bold 14px Inter';
+          c4.fillText('8b', 60 + i * 42, 55);
+        }
+        c4.fillStyle = '#93C5FD';
+        c4.font = 'bold 11px Inter';
+        c4.fillText('32 bits = 4 bytes', 90, 85);
+      }
+
+      // Q5: CPU Chip
+      const c5 = document.getElementById('canvas-5')?.getContext('2d');
+      if (c5) {
+        c5.fillStyle = '#374151';
+        drawRoundRect(c5, 90, 20, 80, 60, 8);
+        c5.fillStyle = 'rgba(59,130,246,0.4)';
+        drawRoundRect(c5, 100, 30, 60, 40, 5);
+        c5.fillStyle = '#FBBF24';
+        for (let i = 0; i < 6; i++) {
+          c5.fillRect(85, 28 + i * 9, 8, 4);
+          c5.fillRect(166, 28 + i * 9, 8, 4);
+        }
+        c5.fillStyle = '#60A5FA';
+        c5.font = 'bold 12px Inter';
+        c5.fillText('CPU', 118, 55);
+      }
+
+      // Q6: Virtual Memory
+      const c6 = document.getElementById('canvas-6')?.getContext('2d');
+      if (c6) {
+        c6.fillStyle = 'rgba(139,92,246,0.3)';
+        drawRoundRect(c6, 50, 20, 70, 60, 5);
+        c6.fillStyle = 'rgba(16,185,129,0.3)';
+        drawRoundRect(c6, 140, 20, 70, 60, 5);
+        c6.strokeStyle = '#FBBF24';
+        c6.setLineDash([4, 2]);
+        c6.beginPath();
+        c6.moveTo(120, 50);
+        c6.lineTo(140, 50);
+        c6.stroke();
+        c6.fillStyle = '#A78BFA';
+        c6.font = '10px Inter';
+        c6.fillText('RAM', 75, 55);
+        c6.fillStyle = '#6EE7B7';
+        c6.fillText('HDD', 165, 55);
+      }
+
+      // Q7: NIC Card
+      const c7 = document.getElementById('canvas-7')?.getContext('2d');
+      if (c7) {
+        c7.fillStyle = '#1F2937';
+        drawRoundRect(c7, 70, 25, 120, 50, 5);
+        c7.fillStyle = 'rgba(59,130,246,0.4)';
+        c7.fillRect(80, 35, 40, 30);
+        c7.fillStyle = '#10B981';
+        c7.fillRect(130, 40, 8, 8);
+        c7.fillStyle = '#F59E0B';
+        c7.fillRect(145, 40, 8, 8);
+        c7.fillStyle = '#93C5FD';
+        c7.font = 'bold 11px Inter';
+        c7.fillText('🌐 NIC', 165, 55);
+      }
+
+      // Q8: Bus
+      const c8 = document.getElementById('canvas-8')?.getContext('2d');
+      if (c8) {
+        c8.fillStyle = 'rgba(59,130,246,0.2)';
+        drawRoundRect(c8, 50, 40, 160, 20, 3);
+        const components = ['CPU', 'RAM', 'GPU'];
+        const colors = ['#3B82F6', '#10B981', '#8B5CF6'];
+        for (let i = 0; i < 3; i++) {
+          c8.fillStyle = colors[i] + '44';
+          drawRoundRect(c8, 60 + i * 50, 15, 40, 20, 3);
+          c8.fillStyle = colors[i];
+          c8.font = '10px Inter';
+          c8.fillText(components[i], 68 + i * 50, 28);
+        }
+        c8.fillStyle = '#93C5FD';
+        c8.font = 'bold 10px Inter';
+        c8.fillText('System Bus', 105, 75);
+      }
+
+      // Q9: MIDI
+      const c9 = document.getElementById('canvas-9')?.getContext('2d');
+      if (c9) {
+        c9.fillStyle = '#1F2937';
+        drawRoundRect(c9, 80, 20, 100, 60, 8);
+        c9.fillStyle = '#F59E0B';
+        for (let i = 0; i < 12; i++) c9.fillRect(90 + i * 7, 40, 4, 25);
+        c9.fillStyle = '#FBBF24';
+        c9.font = 'bold 11px Inter';
+        c9.fillText('🎹 MIDI', 110, 85);
+      }
+
+      // Q10: Digital Signal
+      const c10 = document.getElementById('canvas-10')?.getContext('2d');
+      if (c10) {
+        c10.strokeStyle = '#10B981';
+        c10.lineWidth = 2;
+        c10.beginPath();
+        c10.moveTo(50, 50);
+        for (let i = 0; i < 8; i++) {
+          c10.lineTo(50 + i * 20, i % 2 === 0 ? 30 : 70);
+          c10.lineTo(70 + i * 20, i % 2 === 0 ? 30 : 70);
+        }
+        c10.stroke();
+        c10.fillStyle = '#6EE7B7';
+        c10.font = 'bold 11px Inter';
+        c10.fillText('Digital: 0 and 1', 95, 90);
+      }
+
+      // Q11-Q20: Input/Output devices
+      const ioLabels = ['⌨️ Input', '⌨️ Keyboard', '🔒 Caps Lock', '🖱️ Pointing', '📺 Resolution',
+        '🖨️ Ink-jet', '📐 Plotter', '🔊 Sound Card', '🔄 Combo I/O', '💾 Bit'];
+      const ioColors = ['#8B5CF6', '#3B82F6', '#F59E0B', '#10B981', '#EF4444',
+        '#06B6D4', '#A78BFA', '#FB923C', '#14B8A6', '#EC4899'];
+
+      for (let q = 11; q <= 20; q++) {
+        const ctx = document.getElementById('canvas-' + q)?.getContext('2d');
+        if (ctx) {
+          const idx = q - 11;
+          const grad = ctx.createLinearGradient(0, 0, 260, 0);
+          grad.addColorStop(0, ioColors[idx] + '44');
+          grad.addColorStop(1, ioColors[idx] + '22');
+          ctx.fillStyle = grad;
+          drawRoundRect(ctx, 60, 25, 140, 50, 10);
+          ctx.fillStyle = ioColors[idx];
+          ctx.font = 'bold 13px Inter';
+          ctx.fillText(ioLabels[idx], 100, 55);
+        }
+      }
+    };
+  </script>
+</body>
+
+</html>

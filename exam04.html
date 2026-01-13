@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Fundamentals - Exam 04</title>
+  <meta name="description" content="Final Exam - Hardware, CPU, and Storage" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              green: '#10B981',
+              blue: '#3B82F6',
+              purple: '#8B5CF6',
+              red: '#ef4444',
+              amber: '#f59e0b',
+              pink: '#ec4899',
+            },
+            dark: {
+              bg: '#020617',
+              card: '#0F172A',
+              border: '#1E293B',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #020617;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Floating gradient orbs */
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      top: -100px;
+      right: -100px;
+      background: linear-gradient(135deg, #EC4899, #8B5CF6);
+      animation: float1 20s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: 20%;
+      left: -80px;
+      background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+      animation: float2 25s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 250px;
+      height: 250px;
+      top: 50%;
+      right: 10%;
+      background: linear-gradient(135deg, #10B981, #3B82F6);
+      animation: float1 18s ease-in-out infinite reverse;
+    }
+
+    @keyframes float1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-30px, 30px) scale(1.1);
+      }
+    }
+
+    @keyframes float2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(40px, -20px) scale(1.05);
+      }
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(236, 72, 153, 0.5);
+      box-shadow: 0 0 40px -10px rgba(139, 92, 246, 0.3),
+        inset 0 0 20px rgba(139, 92, 246, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .glass-header {
+      background: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradient-shift 5s ease-in-out infinite;
+    }
+
+    @keyframes gradient-shift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #EC4899, #8B5CF6, #3B82F6);
+      z-index: 100;
+      transition: width 0.3s ease;
+    }
+
+    .egyptian-expl {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(251, 191, 36, 0.02));
+      border-right: 4px solid #fbbf24;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 0.75rem;
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      color: #fcd34d;
+      font-size: 0.95rem;
+      display: none;
+      align-items: flex-start;
+      gap: 0.75rem;
+      box-shadow: 0 4px 20px rgba(251, 191, 36, 0.1);
+    }
+
+    .egyptian-expl.show {
+      display: flex;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .answer-container {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.3s ease;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0.02));
+      border-radius: 0.75rem;
+    }
+
+    .answer-container.show {
+      max-height: 200px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .choice-item {
+      padding: 0.875rem 1rem;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 0.75rem;
+      margin: 0.5rem 0;
+      transition: all 0.3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .choice-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.15), transparent);
+      transition: width 0.3s;
+    }
+
+    .choice-item:hover::before {
+      width: 100%;
+    }
+
+    .choice-item:hover {
+      background: rgba(30, 41, 59, 0.7);
+      border-color: rgba(139, 92, 246, 0.4);
+      transform: translateX(5px);
+    }
+
+    /* Enhanced question badge */
+    .q-badge {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+  <!-- Floating Orbs -->
+  <div class="floating-orb orb-1"></div>
+  <div class="floating-orb orb-2"></div>
+  <div class="floating-orb orb-3"></div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+
+  <header class="glass-header fixed top-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-pink via-neon-purple to-neon-blue flex items-center justify-center">
+            <i class="fas fa-trophy text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold text-gradient">IT Fundamentals</h1>
+            <p class="text-xs text-gray-400">Final Exam 04 - Hardware & Storage</p>
+          </div>
+        </div>
+        <div>
+          <a href="#top" class="px-4 py-2 rounded-lg bg-neon-blue/10 text-neon-blue hover:bg-neon-blue/20 transition"><i
+              class="fas fa-arrow-up mr-2"></i>Top</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="pt-24 pb-12 px-6 max-w-5xl mx-auto" id="top">
+    <div class="text-center mb-12" data-aos="fade-up">
+      <div class="inline-block mb-4">
+        <div
+          class="w-20 h-20 rounded-full bg-gradient-to-br from-neon-pink via-neon-purple to-neon-blue flex items-center justify-center animate-pulse">
+          <i class="fas fa-trophy text-white text-3xl"></i>
+        </div>
+      </div>
+      <h2 class="text-5xl font-bold text-gradient mb-4">Final Exam 04</h2>
+      <p class="text-gray-400 text-lg">Hardware, CPU, and Storage Systems</p>
+      <div
+        class="mt-4 inline-block px-6 py-2 rounded-full bg-gradient-to-r from-neon-pink/10 via-neon-purple/10 to-neon-blue/10 text-white border border-neon-purple/20">
+        <i class="fas fa-tasks mr-2"></i>20 Questions
+      </div>
+    </div>
+
+    <!-- Section 1: Hardware & CPU -->
+    <section class="mb-12">
+      <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-neon-pink/20 flex items-center justify-center">
+          <i class="fas fa-memory text-neon-pink"></i>
+        </span>
+        Hardware & CPU Fundamentals
+      </h3>
+
+      <!-- Q1 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">01</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What is a circuit defined as in the context of electronic circuitry?
+            </h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) A device that amplifies electric signals</div>
+              <div class="choice-item">B) A closed path followed or capable of being followed by an electric current
+              </div>
+              <div class="choice-item">C) A material that conducts electricity poorly</div>
+              <div class="choice-item">D) A component that stores electric charge</div>
+            </div>
+            <canvas id="canvas-1" width="260" height="100" class="mb-4 rounded-lg"></canvas>
+            <button onclick="toggleAnswer(1)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(1)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-1" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) A closed path followed or capable of being
+                  followed by an electric current</span></div>
+            </div>
+            <div id="explain-1" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Circuit هو المسار
+                المغلق اللي بيمشي فيه التيار الكهربائي عشان الدايرة تشتغل.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">02</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">A tiny electronic switch that can be turned on or off millions of
+              times per second is known as a</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Vacuum tube</div>
+              <div class="choice-item">B) Microchip</div>
+              <div class="choice-item">C) Transistor</div>
+              <div class="choice-item">D) Integrated circuit</div>
+            </div>
+            <button onclick="toggleAnswer(2)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(2)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-2" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Transistor</span></div>
+            </div>
+            <div id="explain-2" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Transistor مفتاح
+                إلكتروني صغير جداً يقدر يفتح ويقفل ملايين المرات في الثانية، أساس الدوائر الإلكترونية.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">03</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Which material is described as a semiconductor, acting as a perfect
+              underlayer for highly conductive, complex circuits?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Copper</div>
+              <div class="choice-item">B) Gold</div>
+              <div class="choice-item">C) Silicon</div>
+              <div class="choice-item">D) Plastic</div>
+            </div>
+            <button onclick="toggleAnswer(3)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(3)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-3" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Silicon</span></div>
+            </div>
+            <div id="explain-3" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>السيليكون مادة شبه موصل
+                (Semiconductor) مثالية لصنع الشرائح الإلكترونية والدوائر المعقدة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">04</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What is the primary function of a microprocessor?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) To store and process data in electronic devices</div>
+              <div class="choice-item">B) To miniaturize circuitry onto a single chip, containing the CPU and processing
+                data into information</div>
+              <div class="choice-item">C) To manage power distribution within the system unit</div>
+              <div class="choice-item">D) To connect peripheral devices to the motherboard</div>
+            </div>
+            <button onclick="toggleAnswer(4)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(4)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-4" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) To miniaturize circuitry onto a single chip,
+                  containing the CPU and processing data into information</span></div>
+            </div>
+            <div id="explain-4" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>المايكروبروسيسور وظيفته
+                يصغر الدوائر على شريحة واحدة وفيها الـ CPU اللي بيحول البيانات لمعلومات.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">05</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What is Machine Language to a computer?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) A higher-level programming language that is easily understood by humans</div>
+              <div class="choice-item">B) A binary-type programming language (0s and 1s) built into the CPU that is run
+                directly by the computer</div>
+              <div class="choice-item">C) Software that converts human language into binary code</div>
+              <div class="choice-item">D) A universal language understood by all types of CPUs</div>
+            </div>
+            <button onclick="toggleAnswer(5)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(5)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-5" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) A binary-type programming language (0s and
+                  1s) built into the CPU that is run directly by the computer</span></div>
+            </div>
+            <div id="explain-5" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>لغة الآلة هي لغة
+                البايناري (0 و 1) المبنية داخل الـ CPU واللي الكمبيوتر بيفهمها وبينفذها مباشرة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">06</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The main system board of the computer, to which all components are
+              connected, is known as the</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Power Supply</div>
+              <div class="choice-item">B) Chipset</div>
+              <div class="choice-item">C) Motherboard</div>
+              <div class="choice-item">D) Microprocessor</div>
+            </div>
+            <button onclick="toggleAnswer(6)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(6)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-6" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Motherboard</span></div>
+            </div>
+            <div id="explain-6" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>المازربورد (اللوحة الأم)
+                هي اللوحة الرئيسية اللي كل مكونات الكمبيوتر بتتوصل عليها.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">07</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The CPU (Central Processing Unit) consists of two main parts, which
+              are</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Power Supply and Motherboard</div>
+              <div class="choice-item">B) Control Unit and Arithmetic/Logic Unit (ALU)</div>
+              <div class="choice-item">C) Registers and Buses</div>
+              <div class="choice-item">D) RAM and ROM</div>
+            </div>
+            <button onclick="toggleAnswer(7)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(7)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-7" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) Control Unit and Arithmetic/Logic Unit
+                  (ALU)</span></div>
+            </div>
+            <div id="explain-7" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ CPU مكون من جزئين
+                رئيسيين: Control Unit (وحدة التحكم) و ALU (وحدة الحساب والمنطق).</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">08</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">What are the four basic operations of the machine cycle, in the
+              correct order?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Decode, Fetch, Execute, Store</div>
+              <div class="choice-item">B) Fetch, Decode, Execute, Store</div>
+              <div class="choice-item">C) Execute, Fetch, Decode, Store</div>
+              <div class="choice-item">D) Store, Execute, Fetch, Decode</div>
+            </div>
+            <button onclick="toggleAnswer(8)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(8)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-8" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) Fetch, Decode, Execute, Store</span></div>
+            </div>
+            <div id="explain-8" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>دورة الآلة: Fetch (جلب
+                التعليمة) → Decode (فك الشيفرة) → Execute (تنفيذ) → Store (تخزين النتيجة).</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">09</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Which of the following is NOT an arithmetic operation performed by
+              the ALU?</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Addition</div>
+              <div class="choice-item">B) Subtraction</div>
+              <div class="choice-item">C) Comparison (e.g., equal to, greater than)</div>
+              <div class="choice-item">D) Multiplication</div>
+            </div>
+            <button onclick="toggleAnswer(9)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(9)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-9" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Comparison (e.g., equal to, greater
+                  than)</span></div>
+            </div>
+            <div id="explain-9" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>المقارنة هي عملية منطقية
+                مش حسابية. العمليات الحسابية: جمع، طرح، ضرب، قسمة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-pink/10 flex items-center justify-center"><span
+                class="text-neon-pink font-bold">10</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This controls communications for the entire computer system; all
+              external and internal devices and components connect to it.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) power supply</div>
+              <div class="choice-item">B) memory</div>
+              <div class="choice-item">C) expansion slot</div>
+              <div class="choice-item">D) motherboard</div>
+            </div>
+            <button onclick="toggleAnswer(10)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(10)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-10" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) motherboard</span></div>
+            </div>
+            <div id="explain-10" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>المازربورد بتتحكم في كل
+                الاتصالات بين مكونات الكمبيوتر الداخلية والخارجية.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Storage -->
+    <section class="mb-12">
+      <h3 class="text-3xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-10 h-10 rounded-lg bg-neon-blue/20 flex items-center justify-center">
+          <i class="fas fa-hdd text-neon-blue"></i>
+        </span>
+        Storage Systems
+      </h3>
+
+      <!-- Q11 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">11</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Hard disks are characterized by storing data on rigid metallic,
+              glass, or ceramic platters covered with a substance that allows data to be held in the form of</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) Laser-etched pits and lands</div>
+              <div class="choice-item">B) Electrically charged capacitors</div>
+              <div class="choice-item">C) Magnetized spots</div>
+              <div class="choice-item">D) Photo-sensitive dyes</div>
+            </div>
+            <button onclick="toggleAnswer(11)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(11)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-11" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) Magnetized spots</span></div>
+            </div>
+            <div id="explain-11" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الهارد ديسك بيخزن
+                البيانات في شكل نقاط ممغنطة (Magnetized spots) على أقراص صلبة معدنية.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">12</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">Chips are mounted on carriers called</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bus lines</div>
+              <div class="choice-item">B) circuits</div>
+              <div class="choice-item">C) chip</div>
+              <div class="choice-item">D) processors</div>
+            </div>
+            <button onclick="toggleAnswer(12)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(12)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-12" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) processors</span></div>
+            </div>
+            <div id="explain-12" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الشرائح بتتركب على حوامل
+                اسمها Processors (معالجات) عشان تشتغل بكفاءة.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q13 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">13</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The number of times the CPU can fetch and process data or
+              instructions in one second is known as its</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bus</div>
+              <div class="choice-item">B) clock speed</div>
+              <div class="choice-item">C) cycle rate</div>
+              <div class="choice-item">D) frequency rate</div>
+            </div>
+            <button onclick="toggleAnswer(13)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(13)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-13" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) clock speed</span></div>
+            </div>
+            <div id="explain-13" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>سرعة الساعة (Clock
+                Speed) بتقيس عدد المرات اللي الـ CPU يقدر يعالج بيانات في الثانية الواحدة، بتتقاس بالجيجاهيرتز
+                GHz.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">14</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">These chips hold the program sequence of instructions and data that
+              the CPU is presently processing.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) card</div>
+              <div class="choice-item">B) Flash</div>
+              <div class="choice-item">C) RAM</div>
+              <div class="choice-item">D) ROM</div>
+            </div>
+            <button onclick="toggleAnswer(14)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(14)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-14" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) RAM</span></div>
+            </div>
+            <div id="explain-14" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الرام (RAM) بتمسك
+                البرامج والبيانات اللي الـ CPU بيشتغل عليها حالياً، وبتنمسح لما تقفل الجهاز.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q15 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">15</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">These chips have information stored in them that cannot be changed by
+              the user.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) card</div>
+              <div class="choice-item">B) Flash</div>
+              <div class="choice-item">C) RAM</div>
+              <div class="choice-item">D) ROM</div>
+            </div>
+            <button onclick="toggleAnswer(15)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(15)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-15" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: D) ROM</span></div>
+            </div>
+            <div id="explain-15" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ ROM (Read-Only
+                Memory) ذاكرة للقراءة فقط، فيها معلومات مخزنة مصنعياً ما تقدرش تغيرها.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">16</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The expansion card that is used to connect a computer to a network.
+            </h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) converter</div>
+              <div class="choice-item">B) Network interface</div>
+              <div class="choice-item">C) modem</div>
+              <div class="choice-item">D) LAN</div>
+            </div>
+            <button onclick="toggleAnswer(16)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(16)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-16" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: B) Network interface</span></div>
+            </div>
+            <div id="explain-16" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>كارت الشبكة (Network
+                Interface Card) بيوصل الكمبيوتر بالشبكة سواء سلكي أو لاسلكي.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">17</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The number of bits that can travel simultaneously down a bus is known
+              as the</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bus width</div>
+              <div class="choice-item">B) byte path</div>
+              <div class="choice-item">C) digital width</div>
+              <div class="choice-item">D) slate distance</div>
+            </div>
+            <button onclick="toggleAnswer(17)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(17)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-17" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) bus width</span></div>
+            </div>
+            <div id="explain-17" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>عرض الممر (Bus Width) هو
+                عدد البتات اللي تقدر تمشي في نفس الوقت على الممر الإلكتروني.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">18</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">A socket for external devices to connect to the system unit.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) chip</div>
+              <div class="choice-item">B) dock</div>
+              <div class="choice-item">C) port</div>
+              <div class="choice-item">D) slot</div>
+            </div>
+            <button onclick="toggleAnswer(18)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(18)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-18" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: C) port</span></div>
+            </div>
+            <div id="explain-18" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الـ Port (المنفذ) هو
+                المكان اللي بتوصل فيه الأجهزة الخارجية زي الماوس والكيبورد في الكمبيوتر.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q19 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">19</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">The binary system consists of only two digits, 0 or 1, called a</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) bit</div>
+              <div class="choice-item">B) byte</div>
+              <div class="choice-item">C) character</div>
+              <div class="choice-item">D) number</div>
+            </div>
+            <button onclick="toggleAnswer(19)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(19)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-19" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) bit</span></div>
+            </div>
+            <div id="explain-19" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>البت (Bit) هو أصغر وحدة
+                في الكمبيوتر، إما 0 أو 1. و 8 بتات بيساووا بايت واحد.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="glass-card p-6 rounded-xl mb-6" data-aos="fade-up">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-neon-blue/10 flex items-center justify-center"><span
+                class="text-neon-blue font-bold">20</span></div>
+          </div>
+          <div class="flex-1">
+            <h4 class="text-xl font-semibold mb-4">This type of system unit is designed to be placed either horizontally
+              or vertically.</h4>
+            <div class="space-y-2 mb-4">
+              <div class="choice-item">A) desktop</div>
+              <div class="choice-item">B) notebook</div>
+              <div class="choice-item">C) smartphone</div>
+              <div class="choice-item">D) tablet pc</div>
+            </div>
+            <button onclick="toggleAnswer(20)"
+              class="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition"><i
+                class="fas fa-lightbulb mr-2"></i>Show Answer</button>
+            <button onclick="toggleExplain(20)"
+              class="px-4 py-2 rounded-lg bg-neon-amber/10 text-neon-amber hover:bg-neon-amber/20 transition ml-2"><i
+                class="fas fa-comment-dots mr-2"></i>شرح بالمصري</button>
+            <div id="answer-20" class="answer-container">
+              <div class="flex items-center gap-2"><i class="fas fa-check-circle text-neon-green text-xl"></i><span
+                  class="font-semibold text-neon-green">Correct Answer: A) desktop</span></div>
+            </div>
+            <div id="explain-20" class="egyptian-expl"><i class="fas fa-comment-dots"></i><span>الكيس Desktop ممكن تحطه
+                أفقي (نايم) أو رأسي (واقف) على المكتب.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion -->
+    <div class="text-center mt-16 mb-8 glass-card p-8 rounded-xl border-2 border-neon-purple/30" data-aos="zoom-in">
+      <div
+        class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-neon-pink via-neon-purple to-neon-blue flex items-center justify-center animate-pulse shadow-2xl shadow-purple-500/50">
+        <i class="fas fa-trophy text-white text-4xl"></i>
+      </div>
+      <h3 class="text-3xl font-bold text-gradient mb-3">🎉 Congratulations! 🎉</h3>
+      <p class="text-gray-300 mb-2 text-xl font-semibold">You've Completed All 4 Exams!</p>
+      <p class="text-gray-400 mb-6">Final Exam: 20 questions covering Hardware, CPU, and Storage Systems</p>
+      <div class="flex justify-center gap-4 flex-wrap">
+        <div class="px-4 py-2 rounded-lg bg-neon-green/10 border border-neon-green/30">
+          <span class="text-neon-green font-bold">✓ Exam 01</span>
+        </div>
+        <div class="px-4 py-2 rounded-lg bg-neon-green/10 border border-neon-green/30">
+          <span class="text-neon-green font-bold">✓ Exam 02</span>
+        </div>
+        <div class="px-4 py-2 rounded-lg bg-neon-green/10 border border-neon-green/30">
+          <span class="text-neon-green font-bold">✓ Exam 03</span>
+        </div>
+        <div
+          class="px-4 py-2 rounded-lg bg-gradient-to-r from-neon-pink/20 to-neon-purple/20 border-2 border-neon-purple/50">
+          <span class="text-gradient font-bold">✓ Exam 04 - Complete!</span>
+        </div>
+      </div>
+      <p class="text-sm text-gray-500 mt-6">Total: 75 Questions Across All Exams | Great Job! 🚀</p>
+    </div>
+  </main>
+  <footer class="glass-header mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-6 text-center text-gray-400 text-sm">
+      <p>© 2026 IT Fundamentals Exam System | Created with ❤️ for Learning</p>
+      <p class="text-xs text-gray-500 mt-2">All 4 Exams Complete - Review Your Progress</p>
+    </div>
+  </footer>
+  <script>
+    // Enhanced AOS initialization
+    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 100 });
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    function toggleAnswer(id) {
+      const el = document.getElementById('answer-' + id);
+      if (el) el.classList.toggle('show');
+    }
+    function toggleExplain(id) {
+      const el = document.getElementById('explain-' + id);
+      if (el) el.classList.toggle('show');
+    }
+
+    // Canvas visualizations
+    window.onload = function () {
+      const drawRoundRect = (ctx, x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fill();
+      };
+
+      // Q1: Circuit
+      const c1 = document.getElementById('canvas-1')?.getContext('2d');
+      if (c1) {
+        c1.strokeStyle = '#EC4899';
+        c1.lineWidth = 2;
+        c1.beginPath();
+        c1.moveTo(50, 50);
+        c1.lineTo(210, 50);
+        c1.lineTo(210, 70);
+        c1.lineTo(50, 70);
+        c1.lineTo(50, 50);
+        c1.stroke();
+        // Battery symbol
+        c1.fillStyle = '#FBBF24';
+        c1.fillRect(120, 40, 20, 5);
+        c1.fillRect(125, 35, 10, 5);
+        // Light bulb
+        c1.fillStyle = '#60A5FA';
+        c1.beginPath();
+        c1.arc(80, 60, 10, 0, Math.PI * 2);
+        c1.fill();
+        c1.fillStyle = '#F472B6';
+        c1.font = 'bold 11px Inter';
+        c1.fillText('Circuit (Closed Path)', 85, 95);
+      }
+
+      // For other questions, create gradient placeholders with topic icons
+      const topics = [
+        { id: 2, label: '⚡ Transistor', colors: ['#8B5CF6', '#EC4899'] },
+        { id: 3, label: '💎 Silicon', colors: ['#3B82F6', '#10B981'] },
+        { id: 4, label: '🔲 Microprocessor', colors: ['#EC4899', '#8B5CF6'] },
+        { id: 5, label: '💻 Machine Language', colors: ['#10B981', '#3B82F6'] },
+        { id: 6, label: '🖥️ Motherboard', colors: ['#F59E0B', '#EF4444'] },
+        { id: 7, label: '🧠 CU + ALU', colors: ['#8B5CF6', '#3B82F6'] },
+        { id: 8, label: '🔄 Fetch→Decode→Execute→Store', colors: ['#EC4899', '#F59E0B'] },
+        { id: 9, label: '➕ ➖ ✖️ ➗ Arithmetic', colors: ['#10B981', '#8B5CF6'] },
+        { id: 10, label: '🔧 Motherboard', colors: ['#3B82F6', '#EC4899'] },
+        { id: 11, label: '💾 HDD Magnetic', colors: ['#6B7280', '#9CA3AF'] },
+        { id: 12, label: '📦 Chip Carrier', colors: ['#F59E0B', '#EF4444'] },
+        { id: 13, label: '⏱️ Clock Speed GHz', colors: ['#3B82F6', '#10B981'] },
+        { id: 14, label: '🔋 RAM', colors: ['#8B5CF6', '#EC4899'] },
+        { id: 15, label: '📀 ROM', colors: ['#10B981', '#3B82F6'] },
+        { id: 16, label: '🌐 NIC', colors: ['#3B82F6', '#8B5CF6'] },
+        { id: 17, label: '🚌 Bus Width', colors: ['#EC4899', '#F59E0B'] },
+        { id: 18, label: '🔌 Port', colors: ['#10B981', '#8B5CF6'] },
+        { id: 19, label: '0️⃣1️⃣ Bit', colors: ['#EC4899', '#3B82F6'] },
+        { id: 20, label: '🖥️ Desktop', colors: ['#8B5CF6', '#10B981'] }
+      ];
+
+      topics.forEach(t => {
+        const canvas = document.getElementById('canvas-' + t.id);
+        if (!canvas) {
+          // Create canvas dynamically for questions without one
+          const btn = document.querySelector(`button[onclick="toggleAnswer(${t.id})"]`);
+          if (btn) {
+            const newCanvas = document.createElement('canvas');
+            newCanvas.id = 'canvas-' + t.id;
+            newCanvas.width = 260;
+            newCanvas.height = 100;
+            newCanvas.className = 'mb-4 rounded-lg';
+            btn.parentNode.insertBefore(newCanvas, btn);
+          }
+        }
+
+        const ctx = document.getElementById('canvas-' + t.id)?.getContext('2d');
+        if (ctx && t.id !== 1) {
+          const grad = ctx.createLinearGradient(0, 0, 260, 0);
+          grad.addColorStop(0, t.colors[0] + '44');
+          grad.addColorStop(1, t.colors[1] + '22');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(30, 20, 200, 60, 10);
+          ctx.fill();
+          ctx.fillStyle = '#E5E7EB';
+          ctx.font = 'bold 13px Inter';
+          ctx.fillText(t.label, 60, 55);
+        }
+      });
+    };
+  </script>
+</body>
+
+</html>
